@@ -1,0 +1,1947 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Performance H23 — ANUGERAH GROUP (2026)</title>
+  <!-- Google Font Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js 4.4.1 & SheetJS xlsx 0.18.5 -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            ice: '#F3F8FE',
+            skySoft: '#E0F2FE',
+            skyBorder: '#DCEBFA',
+            navySoft: '#0F2942',
+            skyPrimary: '#0284C7',
+            skyAccent: '#38BDF8',
+          },
+          boxShadow: {
+            soft: '0 4px 20px -2px rgba(14, 116, 144, 0.06)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F3F8FE;
+      color: #0F2942;
+      font-family: 'Inter', sans-serif;
+    }
+    /* Custom scrollbar lembut */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F3F8FE;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #BAE6FD;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7DD3FC;
+    }
+    .tab-btn {
+      transition: all 0.2s ease;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #0284C7 0%, #0EA5E9 100%);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.22);
+    }
+    .tab-btn:not(.active):hover {
+      background-color: #E0F2FE;
+      color: #0284C7;
+    }
+    .dropzone-active {
+      border-color: #0284C7 !important;
+      background-color: #E0F2FE !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-sky-200 selection:text-navySoft">
+
+  <!-- HEADER GRADASI PUTIH KE BIRU LANGIT LEMBUT -->
+  <header class="bg-gradient-to-r from-white via-[#F5FAFF] to-[#E0F2FE] border-b border-[#DCEBFA] shadow-soft sticky top-0 z-30">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- Brand & Title -->
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#0284C7] to-[#38BDF8] text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">
+            H23
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-lg sm:text-xl font-extrabold text-[#0F2942] tracking-tight">
+                Dashboard Performance H23 — ANUGERAH GROUP
+              </h1>
+              <span class="px-2.5 py-0.5 text-[11px] font-semibold rounded-full bg-white text-[#0284C7] border border-[#BAE6FD]">
+                Tahun 2026
+              </span>
+            </div>
+            <p id="headerSubtitle" class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              Monitoring Unit Entry, Revenue Jasa &amp; Profit H23 • 38 Jaringan AHASS
+            </p>
+          </div>
+        </div>
+
+        <!-- Status Sumber Data Aktif -->
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <div class="bg-white/90 backdrop-blur border border-[#DCEBFA] rounded-xl px-3.5 py-2 flex items-center gap-2 shadow-soft">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="text-slate-500">Sumber Data:</span>
+            <strong id="activeDataSource" class="text-[#0F2942] font-semibold">Data Bawaan (2026)</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 MENU NAVIGASI UTAMA (TAB BAR) -->
+      <nav aria-label="Menu Utama Dashboard" class="mt-4 pt-3 border-t border-[#DCEBFA]/80 flex flex-wrap gap-2">
+        <button type="button" data-tab="ue" class="tab-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <span>1. Unit Entry</span>
+        </button>
+        <button type="button" data-tab="jasa" class="tab-btn bg-white text-slate-600 border border-[#DCEBFA] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span>2. Jasa</span>
+        </button>
+        <button type="button" data-tab="profit" class="tab-btn bg-white text-slate-600 border border-[#DCEBFA] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>3. Profit</span>
+        </button>
+        <button type="button" data-tab="excel" class="tab-btn bg-white text-slate-600 border border-[#DCEBFA] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+          <span>4. Update Data Excel</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- NOTIFICATION TOAST / MESSAGE BOX (Pengganti alert) -->
+    <div id="messageBox" class="hidden rounded-xl border px-4 py-3 text-sm font-medium flex items-center justify-between shadow-soft transition-all">
+      <div class="flex items-center gap-2.5">
+        <span id="messageIcon">ℹ️</span>
+        <span id="messageText"></span>
+      </div>
+      <button type="button" onclick="hideMessage()" class="text-xs opacity-70 hover:opacity-100 font-bold px-2 py-1">✕</button>
+    </div>
+
+    <!-- FILTER GLOBAL (Tampil pada Menu 1, 2, dan 3) -->
+    <section id="globalFilterBar" class="bg-white rounded-2xl border border-[#DCEBFA] p-4 shadow-soft">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 items-end">
+        <div>
+          <label for="mdFilter" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+            Main Dealer / Wilayah (A–K)
+          </label>
+          <select id="mdFilter" class="w-full rounded-xl border border-[#DCEBFA] bg-[#F8FBFF] px-3.5 py-2.5 text-xs sm:text-sm font-medium text-[#0F2942] focus:outline-none focus:border-[#0284C7] focus:ring-2 focus:ring-sky-100">
+            <option value="ALL">Semua Main Dealer</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="dealerFilter" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+            Cabang AHASS
+          </label>
+          <select id="dealerFilter" class="w-full rounded-xl border border-[#DCEBFA] bg-[#F8FBFF] px-3.5 py-2.5 text-xs sm:text-sm font-medium text-[#0F2942] focus:outline-none focus:border-[#0284C7] focus:ring-2 focus:ring-sky-100">
+            <option value="ALL">Semua Cabang</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="periodFilter" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+            Periode Tampilan
+          </label>
+          <select id="periodFilter" class="w-full rounded-xl border border-[#DCEBFA] bg-[#F8FBFF] px-3.5 py-2.5 text-xs sm:text-sm font-medium text-[#0F2942] focus:outline-none focus:border-[#0284C7] focus:ring-2 focus:ring-sky-100">
+            <option value="YTD">YTD (Kumulatif Berjalan)</option>
+            <option value="0">Januari 2026</option>
+            <option value="1">Februari 2026</option>
+            <option value="2">Maret 2026</option>
+            <option value="3">April 2026</option>
+            <option value="4">Mei 2026</option>
+            <option value="5">Juni 2026</option>
+            <option value="6">Juli 2026</option>
+            <option value="7">Agustus 2026</option>
+            <option value="8">September 2026</option>
+            <option value="9">Oktober 2026</option>
+            <option value="10">November 2026</option>
+            <option value="11">Desember 2026</option>
+          </select>
+        </div>
+
+        <div class="flex items-center justify-between lg:justify-end gap-2">
+          <div id="periodInfoPill" class="w-full lg:w-auto text-center px-3.5 py-2.5 rounded-xl bg-[#E0F2FE]/70 border border-[#BAE6FD] text-xs font-semibold text-[#0C4A6E]">
+            Periode Aktif: YTD
+          </div>
+          <button type="button" id="resetFilterBtn" class="px-3.5 py-2.5 rounded-xl border border-[#DCEBFA] bg-white hover:bg-[#F3F8FE] text-xs font-semibold text-slate-600 shrink-0 transition">
+            Reset Filter
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MENU 1: UNIT ENTRY                                        -->
+    <!-- ========================================================= -->
+    <section id="tab-ue" class="tab-panel space-y-6">
+      <!-- 4 Kartu KPI Unit Entry -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl border border-[#DCEBFA] p-5 shadow-soft relative overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0284C7] to-[#38BDF8]"></div>
+          <div class="flex items-center justify-between gap-2">
+            <span id="ueKpi1Title" class="text-xs font-bold uppercase tracking-wider text-slate-500">Total Unit Entry</span>
+            <span id="ueKpi1Badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-[#0284C7]">0%</span>
+          </div>
+          <div id="ueKpi1Val" class="text-2xl sm:text-3xl font-extrabold text-[#0F2942] mt-2">0</div>
+          <div class="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+            <span>Target: <strong id="ueKpi1Target" class="text-slate-700">0</strong></span>
+            <span id="ueKpi1Gap" class="font-semibold">Gap: 0</span>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-[#DCEBFA] p-5 shadow-soft relative overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-1 bg-[#38BDF8]"></div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Rata-rata UE / Cabang</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F3F8FE] text-[#0284C7] border border-[#DCEBFA]">Per Jaringan</span>
+          </div>
+          <div id="ueKpi2Val" class="text-2xl sm:text-3xl font-extrabold text-[#0F2942] mt-2">0</div>
+          <div class="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+            <span id="ueKpi2SubLeft">Dari 38 Cabang Aktif</span>
+            <span id="ueKpi2SubRight" class="font-semibold text-[#0284C7]">Target Avg: 0</span>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-[#DCEBFA] p-5 shadow-soft relative overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-1 bg-[#0EA5E9]"></div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Cabang UE Tertinggi</span>
+            <span id="ueKpi3Badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-600 border border-emerald-200">Top 1</span>
+          </div>
+          <div id="ueKpi3Val" class="text-2xl sm:text-3xl font-extrabold text-[#0F2942] mt-2">0</div>
+          <div class="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+            <span id="ueKpi3Name" class="font-semibold text-[#0284C7] truncate max-w-[180px]">-</span>
+            <span id="ueKpi3Pct" class="font-semibold">Ach: 0%</span>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-[#DCEBFA] p-5 shadow-soft relative overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-1 bg-[#60A5FA]"></div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Split Area Manager (UE)</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#E0F2FE] text-[#0C4A6E]">2 Wilayah</span>
+          </div>
+          <div id="ueKpi4Content" class="mt-2.5 space-y-1.5 text-xs sm:text-sm">
+            <!-- Diisi dinamis -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Grafik Unit Entry -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-8 bg-white rounded-2xl border border-[#DCEBFA] p-5 shadow-soft">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-[#0F2942]">Tren Bulanan Unit Entry: Actual vs Target (Jan–Des 2026)</h3>
+              <p class="text-xs text-slate-400">Perbandingan volume unit entry bulanan terhadap target jaringan</p>
+            </div>
+          </div>
+          <div class="relative h-[290px] w-full"><canvas id="ueTrendChart"></canvas></div>
+        </div>
+
+        <div class="lg:col-span-4 bg-white rounded-2xl border border-[#DCEBFA] p-5 shadow-soft">
+          <div class="mb-4">
+            <h3 class="text-sm sm:text-base font-bold text-[#0F2942]">Top 10 Cabang — Unit Entry</h3>
+            <p class="text-xs text-slate-400">Peringkat 10 cabang dengan UE tertinggi</p>
+          </div>
+          <div class="relative h-[290px] w-full"><canvas id="ueTopChart"></canvas></div>
+        </div>
+
+        <div class="lg:col-span-12 bg-white rounded-2xl border border-[#DCEBFA] p-5 shadow-soft">
+          <div class="mb-4">
+            <h3 class="text-sm sm:text-base font-bold text-[#0F2942]">Perbandingan Unit Entry per Main Dealer (A–K)</h3>
+            <p class="text-xs text-slate-400">Akumulasi Actual vs Target berdasarkan wilayah Main Dealer</p>
+          </div>
+          <div class="relative h-[270px] w-full"><canvas id="ueMdChart"></canvas></div>
+        </div>
+      </div>
+
+      <!-- Tabel Rincian Unit Entry -->
+      <div class="bg-white rounded-2xl border border-[#DCEBFA] p-5 shadow-soft">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-[#0F2942]">Tabel Rincian Unit Entry per Cabang</h3>
+            <p class="text-xs text-slate-400">Detail pencapaian unit entry dan rata-rata bulanan tiap bengkel AHASS</p>
+          </div>
+          <div class="relative w-full sm:w-72">
+            <input type="text" id="ueSearch" placeholder="Cari kode, nama dealer, kota..." class="w-full rounded-xl border border-[#DCEBFA] bg-[#F8FBFF] pl-9 pr-3.5 py-2 text-xs sm:text-sm text-[#0F2942] focus:outline-none focus:border-[#0284C7]" />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-[#DCEBFA]">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm whitespace-nowrap">
+            <thead>
+              <tr class="bg-[#E0F2FE] text-[#0C4A6E] font-bold">
+                <th class="py-3 px-3.5">Kode</th>
+                <th class="py-3 px-3.5">Nama Dealer</th>
+                <th class="py-3 px-3.5">Kota</th>
+                <th class="py-3 px-3.5">Main Dealer</th>
+                <th class="py-3 px-3.5 text-right">UE Actual</th>
+                <th class="py-3 px-3.5 text-right">UE Target</th>
+                <th class="py-3 px-3.5 text-right">Gap UE</th>
+                <th class="py-3 px-3.5 min-w-[150px]">% Achievement</th>
+                <th class="py-3 px-3.5 text-right">Rata-rata UE/Bulan</th>
+              </tr>
+            </thead>
+            <tbody id="ueTableBody" class="divide-y divide-[#DCEBFA]/70"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MENU 2: JASA                                              -->
+    <!-- ========================================================= -->
+    <section id="tab-jasa" class="tab-panel hidden space-y-6">
+      <!-- 4 Kartu KPI Jasa -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl border border-[#DCEBFA] p-5 shadow-soft relative overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0284C7] to-[#38BDF8]"></div>
+          <div class="flex items-center justify-between gap-2">
+            <span id="jsKpi1Title" class="text-xs font-bold uppercase tracking-wider text-slate-500">Total Revenue Jasa</span>
+            <span id="jsKpi1Badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-[#0284C7]">0%</span>
+          </div>
+          <div id="jsKpi1Val" class="text-xl sm:text-2xl font-extrabold text-[#0F2942] mt-2">Rp 0</div>
+          <div class="mt-2 pt-2 border-t border-slate-100 flex flex-col gap-0.5 text-xs text-slate-500">
+            <span>Target: <strong id="jsKpi1Target" class="text-slate-700">Rp 0</strong></span>
+            <span id="jsKpi1Gap" class="font-semibold">Gap: Rp 0</span>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-[#DCEBFA] p-5 shadow-soft relative overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-1 bg-[#38BDF8]"></div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Rata-rata Jasa / UE</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F3F8FE] text-[#0284C7] border border-[#DCEBFA]">Rp / Unit</span>
+          </div>
+          <div id="jsKpi2Val" class="text-2xl sm:text-3xl font-extrabold text-[#0F2942] mt-2">Rp 0</div>
+          <div class="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+            <span>Rasio Revenue per Unit</span>
+            <span id="jsKpi2SubRight" class="font-semibold text-[#0284C7]">Target: Rp 0/UE</span>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-[#DCEBFA] p-5 shadow-soft relative overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-1 bg-[#0EA5E9]"></div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Cabang Jasa Tertinggi</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-600 border border-emerald-200">Top 1</span>
+          </div>
+          <div id="jsKpi3Val" class="text-xl sm:text-2xl font-extrabold text-[#0F2942] mt-2">Rp 0</div>
+          <div class="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+            <span id="jsKpi3Name" class="font-semibold text-[#0284C7] truncate max-w-[180px]">-</span>
+            <span id="jsKpi3Pct" class="font-semibold">Ach: 0%</span>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-[#DCEBFA] p-5 shadow-soft relative overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-1 bg-[#60A5FA]"></div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Split Area Manager (Jasa)</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#E0F2FE] text-[#0C4A6E]">2 Wilayah</span>
+          </div>
+          <div id="jsKpi4Content" class="mt-2.5 space-y-1.5 text-xs sm:text-sm"></div>
+        </div>
+      </div>
+
+      <!-- 3 Grafik Jasa -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-8 bg-white rounded-2xl border border-[#DCEBFA] p-5 shadow-soft">
+          <div class="mb-4">
+            <h3 class="text-sm sm:text-base font-bold text-[#0F2942]">Tren Bulanan Revenue Jasa: Actual vs Target (Jan–Des 2026)</h3>
+            <p class="text-xs text-slate-400">Pergerakan pendapatan jasa bengkel bulanan dalam Rupiah</p>
+          </div>
+          <div class="relative h-[290px] w-full"><canvas id="jsTrendChart"></canvas></div>
+        </div>
+
+        <div class="lg:col-span-4 bg-white rounded-2xl border border-[#DCEBFA] p-5 shadow-soft">
+          <div class="mb-4">
+            <h3 class="text-sm sm:text-base font-bold text-[#0F2942]">Top 10 Cabang — Revenue Jasa</h3>
+            <p class="text-xs text-slate-400">10 cabang penyumbang revenue jasa terbesar</p>
+          </div>
+          <div class="relative h-[290px] w-full"><canvas id="jsTopChart"></canvas></div>
+        </div>
+
+        <div class="lg:col-span-12 bg-white rounded-2xl border border-[#DCEBFA] p-5 shadow-soft">
+          <div class="mb-4">
+            <h3 class="text-sm sm:text-base font-bold text-[#0F2942]">Perbandingan Revenue Jasa per Main Dealer (A–K)</h3>
+            <p class="text-xs text-slate-400">Perbandingan Actual vs Target Revenue Jasa tiap wilayah</p>
+          </div>
+          <div class="relative h-[270px] w-full"><canvas id="jsMdChart"></canvas></div>
+        </div>
+      </div>
+
+      <!-- Tabel Rincian Jasa -->
+      <div class="bg-white rounded-2xl border border-[#DCEBFA] p-5 shadow-soft">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-[#0F2942]">Tabel Rincian Revenue Jasa per Cabang</h3>
+            <p class="text-xs text-slate-400">Detail pendapatan jasa dalam Rupiah serta rasio Jasa per Unit Entry</p>
+          </div>
+          <div class="relative w-full sm:w-72">
+            <input type="text" id="jsSearch" placeholder="Cari kode, nama dealer, kota..." class="w-full rounded-xl border border-[#DCEBFA] bg-[#F8FBFF] pl-9 pr-3.5 py-2 text-xs sm:text-sm text-[#0F2942] focus:outline-none focus:border-[#0284C7]" />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-[#DCEBFA]">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm whitespace-nowrap">
+            <thead>
+              <tr class="bg-[#E0F2FE] text-[#0C4A6E] font-bold">
+                <th class="py-3 px-3.5">Kode</th>
+                <th class="py-3 px-3.5">Nama Dealer</th>
+                <th class="py-3 px-3.5">Kota</th>
+                <th class="py-3 px-3.5">Main Dealer</th>
+                <th class="py-3 px-3.5 text-right">Jasa Actual (Rp)</th>
+                <th class="py-3 px-3.5 text-right">Jasa Target (Rp)</th>
+                <th class="py-3 px-3.5 text-right">Gap Jasa (Rp)</th>
+                <th class="py-3 px-3.5 min-w-[150px]">% Achievement</th>
+                <th class="py-3 px-3.5 text-right">Jasa / UE (Rp)</th>
+              </tr>
+            </thead>
+            <tbody id="jsTableBody" class="divide-y divide-[#DCEBFA]/70"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MENU 3: PROFIT                                            -->
+    <!-- ========================================================= -->
+    <section id="tab-profit" class="tab-panel hidden space-y-6">
+      <!-- 4 Kartu KPI Profit -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl border border-[#DCEBFA] p-5 shadow-soft relative overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0284C7] to-[#38BDF8]"></div>
+          <div class="flex items-center justify-between gap-2">
+            <span id="prKpi1Title" class="text-xs font-bold uppercase tracking-wider text-slate-500">Total Profit H23</span>
+            <span id="prKpi1Badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-[#0284C7]">0%</span>
+          </div>
+          <div id="prKpi1Val" class="text-xl sm:text-2xl font-extrabold text-[#0F2942] mt-2">Rp 0</div>
+          <div class="mt-2 pt-2 border-t border-slate-100 flex flex-col gap-0.5 text-xs text-slate-500">
+            <span>Target: <strong id="prKpi1Target" class="text-slate-700">Rp 0</strong></span>
+            <span id="prKpi1Gap" class="font-semibold">Gap: Rp 0</span>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-[#DCEBFA] p-5 shadow-soft relative overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-1 bg-[#38BDF8]"></div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Status Profitabilitas</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F3F8FE] text-[#0284C7] border border-[#DCEBFA]">Kesehatan</span>
+          </div>
+          <div id="prKpi2Val" class="text-xl sm:text-2xl font-extrabold text-[#0F2942] mt-2">0 Profit / 0 Rugi</div>
+          <div class="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+            <span id="prKpi2SubLeft" class="text-emerald-600 font-semibold">Positif: 0 Cabang</span>
+            <span id="prKpi2SubRight" class="text-rose-500 font-semibold">Minus: 0 Cabang</span>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-[#DCEBFA] p-5 shadow-soft relative overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-1 bg-[#0EA5E9]"></div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Cabang Profit Tertinggi</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-600 border border-emerald-200">Top 1</span>
+          </div>
+          <div id="prKpi3Val" class="text-xl sm:text-2xl font-extrabold text-[#0F2942] mt-2">Rp 0</div>
+          <div class="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+            <span id="prKpi3Name" class="font-semibold text-[#0284C7] truncate max-w-[180px]">-</span>
+            <span id="prKpi3Pct" class="font-semibold">Ach: 0%</span>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-[#DCEBFA] p-5 shadow-soft relative overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-1 bg-[#60A5FA]"></div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Split Area Manager (Profit)</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#E0F2FE] text-[#0C4A6E]">2 Wilayah</span>
+          </div>
+          <div id="prKpi4Content" class="mt-2.5 space-y-1.5 text-xs sm:text-sm"></div>
+        </div>
+      </div>
+
+      <!-- 3 Grafik Profit -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-8 bg-white rounded-2xl border border-[#DCEBFA] p-5 shadow-soft">
+          <div class="mb-4">
+            <h3 class="text-sm sm:text-base font-bold text-[#0F2942]">Tren Bulanan Profit H23: Actual vs Target (Jan–Des 2026)</h3>
+            <p class="text-xs text-slate-400">Area chart realisasi profit H23 dalam Rupiah penuh dibanding target</p>
+          </div>
+          <div class="relative h-[290px] w-full"><canvas id="prTrendChart"></canvas></div>
+        </div>
+
+        <div class="lg:col-span-4 bg-white rounded-2xl border border-[#DCEBFA] p-5 shadow-soft">
+          <div class="mb-4">
+            <h3 class="text-sm sm:text-base font-bold text-[#0F2942]">Top 10 Cabang — Profit H23</h3>
+            <p class="text-xs text-slate-400">10 cabang dengan perolehan profit H23 terbesar</p>
+          </div>
+          <div class="relative h-[290px] w-full"><canvas id="prTopChart"></canvas></div>
+        </div>
+
+        <div class="lg:col-span-12 bg-white rounded-2xl border border-[#DCEBFA] p-5 shadow-soft">
+          <div class="mb-4">
+            <h3 class="text-sm sm:text-base font-bold text-[#0F2942]">Perbandingan Profit H23 per Main Dealer (A–K)</h3>
+            <p class="text-xs text-slate-400">Kontribusi laba/rugi operasional H23 per wilayah Main Dealer</p>
+          </div>
+          <div class="relative h-[270px] w-full"><canvas id="prMdChart"></canvas></div>
+        </div>
+      </div>
+
+      <!-- Tabel Rincian Profit -->
+      <div class="bg-white rounded-2xl border border-[#DCEBFA] p-5 shadow-soft">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-[#0F2942]">Tabel Rincian Profit H23 per Cabang</h3>
+            <p class="text-xs text-slate-400">Monitoring profit aktual (Rp), target (Rp), selisih, serta status profitabilitas cabang</p>
+          </div>
+          <div class="relative w-full sm:w-72">
+            <input type="text" id="prSearch" placeholder="Cari kode, nama dealer, kota..." class="w-full rounded-xl border border-[#DCEBFA] bg-[#F8FBFF] pl-9 pr-3.5 py-2 text-xs sm:text-sm text-[#0F2942] focus:outline-none focus:border-[#0284C7]" />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-[#DCEBFA]">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm whitespace-nowrap">
+            <thead>
+              <tr class="bg-[#E0F2FE] text-[#0C4A6E] font-bold">
+                <th class="py-3 px-3.5">Kode</th>
+                <th class="py-3 px-3.5">Nama Dealer</th>
+                <th class="py-3 px-3.5">Kota</th>
+                <th class="py-3 px-3.5">Main Dealer</th>
+                <th class="py-3 px-3.5 text-right">Profit Actual (Rp)</th>
+                <th class="py-3 px-3.5 text-right">Profit Target (Rp)</th>
+                <th class="py-3 px-3.5 text-right">Gap Profit (Rp)</th>
+                <th class="py-3 px-3.5 text-right">% Achievement</th>
+                <th class="py-3 px-3.5 text-center">Status</th>
+              </tr>
+            </thead>
+            <tbody id="prTableBody" class="divide-y divide-[#DCEBFA]/70"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MENU 4: UPDATE DATA EXCEL                                 -->
+    <!-- ========================================================= -->
+    <section id="tab-excel" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Kolom Kiri: Upload Drag & Drop + Aksi Template/Reset -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-[#DCEBFA] p-6 shadow-soft space-y-5">
+          <!-- Input Username / Cabang Uploader -->
+          <div class="bg-[#F8FBFF] border border-[#DCEBFA] rounded-xl p-4 space-y-2">
+            <label for="uploaderNameInput" class="block text-xs font-bold text-[#0F2942]">Nama User / Cabang Pengunggah:</label>
+            <input type="text" id="uploaderNameInput" value="Admin_Pusat" placeholder="Contoh: AHASS_Ahmad / Cabang_Bandung" class="w-full px-3.5 py-2 text-xs sm:text-sm bg-white border border-[#DCEBFA] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0284C7] font-medium text-[#0F2942]" />
+            <p class="text-[11px] text-slate-400">File Excel akan otomatis disimpan ke folder server: <code class="text-[#0284C7]">uploads/[nama_user]/</code> dengan timestamp rapi.</p>
+          </div>
+
+          <div>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#E0F2FE] text-[#0284C7]">IMPORT DATA EXCEL</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-[#0F2942] mt-2">Update Data dari File Excel (.xlsx)</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">
+              Unggah file Excel dengan format standar <strong>"Data Performance H23.xlsx"</strong>. Seluruh grafik dan tabel pada menu Unit Entry, Jasa, dan Profit akan otomatis diperbarui dan disimpan di browser Anda.
+            </p>
+          </div>
+
+          <!-- Area Drag & Drop -->
+          <div id="excelDropzone" class="border-2 border-dashed border-[#7DD3FC] bg-[#F8FBFF] hover:bg-[#F0F9FF] rounded-2xl p-8 text-center transition cursor-pointer">
+            <input type="file" id="excelFileInput" accept=".xlsx,.xls" class="hidden" />
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-[#E0F2FE] text-[#0284C7] flex items-center justify-center mb-3">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+            </div>
+            <p class="text-sm sm:text-base font-bold text-[#0F2942]">Seret &amp; Lepas file Excel di sini</p>
+            <p class="text-xs text-slate-500 mt-1">atau klik tombol di bawah untuk memilih file (.xlsx / .xls)</p>
+            <button type="button" onclick="document.getElementById('excelFileInput').click()" class="mt-4 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#0284C7] to-[#0EA5E9] hover:from-[#0369A1] hover:to-[#0284C7] text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+              📂 Pilih File Excel (.xlsx)
+            </button>
+          </div>
+
+          <!-- Tombol Download Template & Reset -->
+          <div class="pt-2 border-t border-[#DCEBFA] flex flex-wrap items-center justify-between gap-3">
+            <button type="button" id="downloadTemplateBtn" class="px-4 py-2.5 rounded-xl bg-[#E0F2FE] hover:bg-[#BAE6FD] text-[#0C4A6E] text-xs sm:text-sm font-semibold flex items-center gap-2 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              <span>Download Template Excel (.xlsx)</span>
+            </button>
+
+            <button type="button" id="resetDefaultDataBtn" class="px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs sm:text-sm font-semibold flex items-center gap-2 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              <span>Reset ke Data Bawaan</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Ringkasan Status Data Aktif & Panduan Kolom -->
+        <div class="lg:col-span-5 space-y-6">
+          <!-- Ringkasan Status Data Aktif -->
+          <div class="bg-white rounded-2xl border border-[#DCEBFA] p-6 shadow-soft">
+            <h3 class="text-sm sm:text-base font-bold text-[#0F2942] flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#0284C7]"></span>
+              <span>Status Data Aktif Saat Ini</span>
+            </h3>
+            <div class="mt-4 space-y-3 text-xs sm:text-sm">
+              <div class="flex justify-between py-2 border-b border-slate-100">
+                <span class="text-slate-500">Nama Sumber File</span>
+                <strong id="statusFileName" class="text-[#0F2942] text-right">Data Bawaan (2026)</strong>
+              </div>
+              <div class="flex justify-between py-2 border-b border-slate-100">
+                <span class="text-slate-500">Jumlah Cabang AHASS</span>
+                <strong id="statusDealerCount" class="text-[#0284C7]">38 Cabang</strong>
+              </div>
+              <div class="flex justify-between py-2 border-b border-slate-100">
+                <span class="text-slate-500">Jumlah Main Dealer</span>
+                <strong id="statusMdCount" class="text-[#0F2942]">11 Wilayah (A–K)</strong>
+              </div>
+              <div class="flex justify-between py-2 border-b border-slate-100">
+                <span class="text-slate-500">Jumlah Area Manager</span>
+                <strong id="statusAmCount" class="text-[#0F2942]">2 Area Manager</strong>
+              </div>
+              <div class="flex justify-between py-2 border-b border-slate-100">
+                <span class="text-slate-500">Bulan Aktif Terakhir (UE)</span>
+                <strong id="statusLastUe" class="text-emerald-600">NOV 2026</strong>
+              </div>
+              <div class="flex justify-between py-2 border-b border-slate-100">
+                <span class="text-slate-500">Bulan Aktif Terakhir (Jasa)</span>
+                <strong id="statusLastJs" class="text-emerald-600">OCT 2026</strong>
+              </div>
+              <div class="flex justify-between py-2">
+                <span class="text-slate-500">Bulan Aktif Terakhir (Profit)</span>
+                <strong id="statusLastPr" class="text-emerald-600">NOV 2026</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panduan Format Kolom Excel -->
+          <div class="bg-gradient-to-br from-white to-[#F0F9FF] rounded-2xl border border-[#DCEBFA] p-6 shadow-soft">
+            <h3 class="text-sm sm:text-base font-bold text-[#0F2942] mb-2">Panduan Struktur Sheet &amp; Kolom Excel</h3>
+            <p class="text-xs text-slate-500 mb-3">
+              Sistem membaca 3 nama sheet wajib secara otomatis:
+            </p>
+            <div class="flex flex-wrap gap-1.5 mb-4">
+              <span class="px-2.5 py-1 rounded-lg bg-[#E0F2FE] text-[#0C4A6E] text-xs font-bold">KPI (UE)</span>
+              <span class="px-2.5 py-1 rounded-lg bg-[#E0F2FE] text-[#0C4A6E] text-xs font-bold">KPI (JASA)</span>
+              <span class="px-2.5 py-1 rounded-lg bg-[#E0F2FE] text-[#0C4A6E] text-xs font-bold">KPI (PROFIT)</span>
+            </div>
+            <ul class="space-y-2 text-xs text-slate-600">
+              <li class="flex items-start gap-2">
+                <span class="font-bold text-[#0284C7] min-w-[68px]">Kolom A:</span>
+                <span>Nama Kota / Kabupaten cabang</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="font-bold text-[#0284C7] min-w-[68px]">Kolom B:</span>
+                <span>Nomor urut baris (angka 1, 2, 3, dst.)</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="font-bold text-[#0284C7] min-w-[68px]">Kolom C:</span>
+                <span>Kode Dealer (contoh: <code>A01</code> – <code>K01</code>) atau Kode Main Dealer (<code>A</code> – <code>K</code>)</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="font-bold text-[#0284C7] min-w-[68px]">Kolom D:</span>
+                <span>Nama Dealer / Nama Main Dealer</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="font-bold text-[#0284C7] min-w-[68px]">Kolom E–P:</span>
+                <span>Nilai <strong>Actual</strong> bulan JAN s/d DEC</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="font-bold text-[#0284C7] min-w-[68px]">Kolom W–AH:</span>
+                <span>Nilai <strong>Target</strong> bulan JAN s/d DEC</span>
+              </li>
+            </ul>
+            <p class="mt-3 pt-3 border-t border-[#DCEBFA] text-[11px] text-slate-500">
+              *Catatan: Pada sheet <strong>KPI (PROFIT)</strong>, nilai dalam satuan ribuan di Excel otomatis dikonversi menjadi nilai Rupiah penuh pada dashboard.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-[#DCEBFA] py-4 px-4 sm:px-8 text-xs text-slate-500">
+    <div class="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>&copy; 2026 <strong>ANUGERAH GROUP</strong> — Dashboard Monitoring Performance AHASS H23</span>
+      <span>100% Client-Side HTML &amp; JavaScript • Penyimpanan Lokal Otomatis</span>
+    </div>
+  </footer>
+
+<script>
+// ============================================================================
+// 1. DATA BAWAAN LENGKAP (38 CABANG ANUGERAH GROUP 2026)
+//    Catatan: Nilai Profit (prA, prT) telah dikonversi ke Rupiah penuh (* 1000)
+// ============================================================================
+const RAW_DEFAULT_DATA = {
+  "dealers": [
+    {"kota":"Cepiring","kode":"A01","nama":"Cendana Cepiring","md":"A","mdName":"HSO Semarang - Jawa Tengah","ueA":[1774,1719,2219,2034,1907,2014,1874,2044,2022,1940,1884,0],"ueT":[2350,2150,2350,2380,2400,2450,2460,2480,2550,2550,2580,2600],"prA":[36289.02,32505.72,51417.38,46223.6,37609.29,40511.73,46717.62,45339.26,44354.4,41923.21,47093.02,0],"prT":[38000,35400,38000,39000,40000,40000,41000,41000,42000,42000,43000,43000],"jsA":[107771782,112340092,145301747,122480857,118971340,122649844,120136638,128166283,137763224,129762435,0,0],"jsT":[135300000,128700000,138600000,145200000,148500000,155100000,158400000,165000000,168300000,174900000,174900000,178200000]},
+    {"kota":"Purwodadi","kode":"A02","nama":"Cendana Megah Sentosa Purwodadi","md":"A","mdName":"HSO Semarang - Jawa Tengah","ueA":[3140,2666,2925,2845,2385,2449,2559,2586,2604,2467,2272,0],"ueT":[3350,3100,3400,3400,3450,3500,3500,3600,3650,3680,3670,3700],"prA":[93642.2,82405.84,114261.2,96822.52,92984.23,95128.21,96073.31,97334.21,76748.97,80879.27,81856.94,0],"prT":[90000,77000,90000,90200,95000,95000,98000,100000,100000,112000,116000,120000],"jsA":[220943424,184815316,229344787,182652247,200891336,178205598,188852084,176446615,197100752,187923706,0,0],"jsT":[224250000,207000000,238050000,234600000,227700000,229425000,231150000,238050000,229425000,231150000,238050000,238050000]},
+    {"kota":"Batang","kode":"A03","nama":"Cendana Wangi Batang","md":"A","mdName":"HSO Semarang - Jawa Tengah","ueA":[1387,1369,1564,1598,1479,1611,1454,1464,1528,1522,1394,0],"ueT":[1350,1200,1350,1400,1460,1450,1550,1580,1620,1660,1680,1700],"prA":[12664.32,20059.86,31089.94,28522.28,22367.41,33051.1,34217.84,32500.03,30597.85,30045.59,25173.3,0],"prT":[22000,20000,24000,26000,27000,28000,29000,30000,30000,31000,30000,33000],"jsA":[75359682,79744630,91374180,80884366,81145405,90695908,95393622,91904518,102844095,88143965,0,0],"jsT":[89659500,86670850,91452690,96234530,101016370,104602750,107591400,107591400,107591400,107591400,107591400,107591400]},
+    {"kota":"Sukorejo","kode":"A04","nama":"Cendana Sukorejo","md":"A","mdName":"HSO Semarang - Jawa Tengah","ueA":[705,717,906,742,720,751,823,864,805,805,718,0],"ueT":[800,790,850,860,860,900,930,950,960,960,960,980],"prA":[2731.07,2921.33,20976.62,12746.33,11121.72,11344.61,15277.14,15421.61,13012.62,11918.61,4010.17,0],"prT":[17000,16000,17000,16000,17000,17400,18000,18000,18000,19000,19000,20000],"jsA":[42361483,48784738,59855832,44962445,45571737,43161505,51366945,52466730,51819635,51463887,0,0],"jsT":[55466400,51999750,55466400,58933050,62399700,65866350,69333000,72799650,76266300,76266300,76266300,76266300]},
+    {"kota":"Kedungwuni","kode":"A05","nama":"Cendana Wangi Kedungwuni","md":"A","mdName":"HSO Semarang - Jawa Tengah","ueA":[1497,1572,1590,1729,1717,1733,1722,1769,1742,1688,1545,0],"ueT":[1500,1400,1620,1650,1690,1700,1740,1760,1750,1770,1750,1770],"prA":[15264.95,21180.24,32169.16,31222.73,20617.66,30025.49,36165.16,33098.33,33241.3,33248.5,30140.64,0],"prT":[27000,26000,27000,28000,30000,30000,31000,31000,32000,32000,33000,33000],"jsA":[76481123,83555423,92150395,94968345,87561507,92866378,101507592,101126007,109413098,107828553,0,0],"jsT":[84100000,81200000,85260000,89320000,93380000,97440000,101500000,104400000,104400000,104400000,104400000,104400000]},
+    {"kota":"Wiradesa","kode":"A06","nama":"Cendana Wangi Wiradesa","md":"A","mdName":"HSO Semarang - Jawa Tengah","ueA":[789,887,996,1033,866,872,866,807,666,799,822,0],"ueT":[800,750,850,900,900,950,900,950,950,950,900,1000],"prA":[9721.57,22368.79,27518.06,20236.12,16829.38,23202.5,22387.49,18293.6,7311.48,22978.5,15672.2,0],"prT":[22000,20000,23000,23200,23500,23500,24000,24000,24000,25000,25000,26000],"jsA":[52979023,60513941,71009131,64213178,55195710,62960472,61841870,56005176,48552705,55273461,0,0],"jsT":[58528800,60357825,64015875,67673925,71331975,74990025,78648075,82306125,85964175,89622225,93280275,96938325]},
+    {"kota":"Ungaran","kode":"A07","nama":"Cendana Mulia Ungaran","md":"A","mdName":"HSO Semarang - Jawa Tengah","ueA":[827,750,901,875,835,817,832,799,755,768,742,0],"ueT":[900,800,950,950,980,1000,1120,1130,1150,1170,1200,1250],"prA":[24643.53,24668.89,29226.25,27912.43,29117.49,32084.68,32567.42,30022.47,30621.57,30004.11,30511.25,0],"prT":[27000,26000,27000,27500,27500,28000,28400,29000,29000,29000,30000,30000],"jsA":[47074274,45618717,53103357,55174508,46706941,49596368,51420932,52843210,59577420,56258670,0,0],"jsT":[63563400,63563400,69213480,74863560,80513640,86163720,91813800,93932580,96051360,98170140,98876400,98876400]},
+    {"kota":"Demak","kode":"A08","nama":"Cendana Harum Demak","md":"A","mdName":"HSO Semarang - Jawa Tengah","ueA":[477,439,519,550,430,529,571,500,458,506,538,0],"ueT":[600,500,610,650,680,700,730,750,780,800,800,800],"prA":[8294.22,-5466.6,1666.01,876.92,-1020.1,2825.19,2410.19,6002.84,3572.68,-562.9,-10346.97,0],"prT":[8500,7500,9500,10000,10000,11000,11000,12000,12000,13000,13500,14000],"jsA":[37265435,34274524,29908173,35231673,27804520,32446550,31943040,29703086,27147712,31286524,0,0],"jsT":[43200000,43200000,43200000,45000000,46800000,48600000,50400000,52200000,54000000,55800000,57600000,59400000]},
+    {"kota":"Temanggung","kode":"B01","nama":"Cendana Giri Temanggung","md":"B","mdName":"HSO Jogjakarta - Jogja, Kedu & Banyumas","ueA":[1241,1118,1219,1163,1198,1216,1284,1190,1172,1201,1122,0],"ueT":[1400,1300,1450,1350,1400,1350,1350,1400,1400,1450,1450,1500],"prA":[20181.45,16106.92,25325.25,23336.55,27199.03,26729.3,27318.91,25742.13,19190.52,18665.33,14309.48,0],"prT":[27000,25000,28000,26000,27000,26000,26000,27000,27000,28000,28000,29000],"jsA":[75819606,68753345,72243819,68902132,69739476,68351117,75630385,67662683,68819004,75558710,0,0],"jsT":[119000000,108000000,119000000,108000000,119000000,108000000,108000000,119000000,119000000,119000000,119000000,130000000]},
+    {"kota":"Purworejo","kode":"B02","nama":"Cendana Giri Purworejo","md":"B","mdName":"HSO Jogjakarta - Jogja, Kedu & Banyumas","ueA":[678,803,912,1046,1002,973,1029,951,883,931,1003,0],"ueT":[1000,860,1140,950,1020,1040,1000,1070,1000,1070,1070,1140],"prA":[6800.78,12000.64,20000.33,16001.16,19500.68,18033.43,16992.91,18050.0,17021.71,18001.5,18006.19,0],"prT":[14000,12000,16000,13000,14300,14500,14000,15000,14000,15000,15000,16000],"jsA":[41485727,42181048,46414403,39214923,33243567,37256921,41794713,40805688,44878935,43017143,0,0],"jsT":[65000000,65000000,76000000,65000000,76000000,76000000,65000000,76000000,65000000,76000000,76000000,76000000]},
+    {"kota":"Bantul","kode":"B03","nama":"Cendana Makmur Bantul","md":"B","mdName":"HSO Jogjakarta - Jogja, Kedu & Banyumas","ueA":[1320,1243,1469,1393,1414,1478,1465,1638,1520,1533,1406,0],"ueT":[1360,1290,1570,1430,1500,1500,1500,1500,1570,1570,1570,1640],"prA":[21000.41,18402.96,25359.73,22520.64,26101.0,26543.33,24278.13,22105.41,22505.96,17570.4,18039.88,0],"prT":[19000,18000,22000,20000,21000,21000,21000,21000,22000,22000,22000,23000],"jsA":[87691768,88248122,79650733,92814998,101366207,101477848,103805018,113701585,114185640,114842960,0,0],"jsT":[108000000,108000000,130000000,119000000,119000000,119000000,119000000,119000000,130000000,130000000,130000000,130000000]},
+    {"kota":"Kebumen","kode":"B04","nama":"Cendana Megah Lestari Kebumen","md":"B","mdName":"HSO Jogjakarta - Jogja, Kedu & Banyumas","ueA":[713,677,835,1007,941,832,837,861,959,962,890,0],"ueT":[780,700,1070,880,880,980,1020,1070,1020,1070,1070,1170],"prA":[8004.38,8039.65,13186.64,10495.92,10072.13,11104.76,12027.82,13013.92,12069.33,13077.75,9107.71,0],"prT":[8000,7000,11000,9000,9000,10000,10500,11000,10500,11000,11000,12000],"jsA":[41834206,35767351,47045978,51153571,48282794,46920556,46912031,44837625,65277078,49381261,0,0],"jsT":[54000000,54000000,76000000,65000000,65000000,65000000,76000000,76000000,76000000,76000000,76000000,87000000]},
+    {"kota":"Indramayu","kode":"C01","nama":"Karya Perdana Indramayu","md":"C","mdName":"Daya Adicipta Motora - Jawa Barat","ueA":[1342,1281,1362,1372,1347,1465,1533,1493,1356,1401,1223,0],"ueT":[1500,1410,1570,1500,1500,1530,1530,1530,1550,1570,1550,1570],"prA":[62478.14,53138.65,74020.25,71011.51,71144.15,73295.14,74175.46,72012.65,51200.3,69080.23,34621.51,0],"prT":[64000,60000,67000,64000,64000,65000,65000,65000,66000,67000,66000,67000],"jsA":[126684085,117351298,118214762,122203901,130614236,135350344,143654967,139752000,115768001,126108297,0,0],"jsT":[184000000,173000000,184000000,184000000,184000000,184000000,184000000,184000000,184000000,184000000,184000000,184000000]},
+    {"kota":"Bogor","kode":"C02","nama":"Anugerah Sejahtera Bogor","md":"C","mdName":"Daya Adicipta Motora - Jawa Barat","ueA":[695,654,802,796,765,733,720,719,706,755,771,0],"ueT":[860,810,970,840,840,860,860,900,930,950,970,1020],"prA":[35288.59,33002.82,50074.9,43986.9,49800.4,50045.79,43331.68,46150.82,47047.36,48109.58,35406.24,0],"prT":[39000,36600,44000,38000,38000,39000,39000,41000,42000,43000,44000,46000],"jsA":[74057177,66583369,77026769,79523207,69778791,70955052,67261536,69416378,74937460,82128840,0,0],"jsT":[87000000,87000000,98000000,87000000,87000000,87000000,87000000,98000000,98000000,98000000,98000000,108000000]},
+    {"kota":"Probolinggo","kode":"D01","nama":"Anugerah Sejati Probolinggo","md":"D","mdName":"Mitra Pinastika Mulia -Jawa Timur","ueA":[1201,1151,1252,1342,1118,1166,1245,1290,1174,1231,1007,0],"ueT":[1330,1250,1350,1460,1330,1350,1350,1350,1470,1400,1350,1450],"prA":[38941.9,33794.18,42020.29,43268.05,42018.94,43135.97,45077.37,44878.83,47382.17,44519.58,44979.57,0],"prT":[39000,36000,39000,39000,39000,40000,40000,41000,42000,42000,43000,43000],"jsA":[84878651,79374322,88410237,118596170,75499194,83799938,100030217,108931738,89060973,91494820,0,0],"jsT":[84751200,81219900,86869980,92520060,98170140,103820220,109470300,115120380,120770460,126420540,132070620,137720700]},
+    {"kota":"Pamekasan","kode":"D02","nama":"Anugerah Wangi Pamekasan","md":"D","mdName":"Mitra Pinastika Mulia -Jawa Timur","ueA":[680,629,709,858,704,715,642,622,700,844,704,0],"ueT":[750,700,750,750,750,750,770,810,850,890,910,920],"prA":[7703.75,2738.43,4726.49,6315.13,10024.5,10167.35,11052.85,11006.14,8186.62,10035.31,2896.88,0],"prT":[9000,8000,9000,9000,9000,10000,10000,10000,11000,11000,12000,12000],"jsA":[23188282,25247177,24963354,33639431,32167117,27779143,29387031,29894889,28383710,30736238,0,0],"jsT":[30450000,32625000,33712500,34800000,35887500,36975000,38062500,39150000,40237500,41325000,42412500,43500000]},
+    {"kota":"Pasuruan","kode":"D03","nama":"Anugerah Inti Utama Pasuruan","md":"D","mdName":"Mitra Pinastika Mulia -Jawa Timur","ueA":[401,351,357,306,305,365,311,279,251,277,204,0],"ueT":[450,400,470,530,500,600,630,650,670,680,680,680],"prA":[1926.52,2577.56,3431.13,3465.61,2227.64,428.24,456.89,1177.94,690.48,-8641.1,-4398.35,0],"prT":[1400,1000,1500,2000,2000,2250,2250,2500,2750,2750,3000,3000],"jsA":[11693653,9568949,11740836,12194969,12273409,13149035,13141865,10506184,10506880,9678165,0,0],"jsT":[14000000,14000000,15050000,16100000,17150000,18200000,19250000,20300000,21350000,22400000,23450000,24500000]},
+    {"kota":"Jember","kode":"D04","nama":"Anugerah Sarana Mulia Jember","md":"D","mdName":"Mitra Pinastika Mulia -Jawa Timur","ueA":[386,396,482,434,396,400,398,386,415,445,366,0],"ueT":[590,540,590,630,650,650,650,680,700,700,700,720],"prA":[5321.13,3424.75,7610.21,5134.05,6567.91,7687.06,8384.71,8140.12,8416.35,8444.93,4468.79,0],"prT":[3000,2000,3000,3000,3000,3000,4000,4000,4400,5000,5000,5000],"jsA":[17425439,18407156,22515861,20029765,20610636,22197701,25749818,29208463,32515620,33196220,0,0],"jsT":[23708500,21337650,22523075,23708500,24893925,26079350,27264775,28450200,29635625,30821050,32006475,33191900]},
+    {"kota":"Madiun","kode":"D05","nama":"Anugerah Putera Mas Madiun","md":"D","mdName":"Mitra Pinastika Mulia -Jawa Timur","ueA":[374,373,406,389,377,368,398,412,383,366,443,0],"ueT":[400,350,400,420,420,440,440,460,460,470,470,490],"prA":[946.01,1517.67,3968.36,3757.27,1855.5,3654.61,3735.98,5247.11,4619.24,4992.22,4684.26,0],"prT":[500,400,600,700,800,900,1000,1100,1200,1300,1400,1500],"jsA":[11706918,12953170,16525817,15332102,16333585,18110091,18005874,19117242,19089276,20925512,0,0],"jsT":[12950000,12950000,13690000,14430000,15170000,15910000,16650000,17390000,18130000,18870000,19610000,20350000]},
+    {"kota":"Bojonegoro","kode":"D06","nama":"Anugerah Bojonegoro","md":"D","mdName":"Mitra Pinastika Mulia -Jawa Timur","ueA":[0,0,231,376,277,316,437,414,456,446,498,0],"ueT":[0,0,300,300,350,350,375,375,400,425,450,500],"prA":[0,0,-1854.36,-376.97,-4490.0,-4196.0,548.0,2025.0,3292.56,1485.0,-1091.0,0],"prT":[0,0,0,500,500,750,900,800,1000,1000,1300,1500],"jsA":[0,0,11064456,13475040,10356164,10576428,14671834,14292415,17346795,15870682,0,0],"jsT":[0,0,12000000,11000000,11000000,12000000,13000000,13000000,14000000,14000000,15000000,15000000]},
+    {"kota":"Kediri","kode":"D07","nama":"Anugerah Kediri","md":"D","mdName":"Mitra Pinastika Mulia -Jawa Timur","ueA":[0,0,0,0,0,0,0,0,203,191,206,0],"ueT":[0,0,0,0,0,0,0,0,438,469,469,500],"prA":[0,0,0,0,0,0,0,0,1645.79,4299.0,2532.09,0],"prT":[0,0,0,0,0,0,0,0,750,900,800,1000],"jsA":[0,0,0,0,0,0,0,0,11713233,13726768,0,0],"jsT":[0,0,0,0,0,15000000,20000000,20000000,22500000,23750000,23750000,26250000]},
+    {"kota":"Pontianak","kode":"E01","nama":"Anugerah Santosa Pontianak","md":"E","mdName":"HSO Pontianak - Kalimantan Barat","ueA":[1813,1589,1794,1865,1741,1729,1784,1740,2076,1992,1657,0],"ueT":[1470,1330,1800,1840,1690,1770,1840,1910,1910,1990,1990,2060],"prA":[19956.66,14393.69,28062.18,28220.09,27552.55,27136.37,29333.73,20668.52,22739.13,10867.12,-2489.07,0],"prT":[17200,15500,21000,21500,19700,20600,21500,22300,22300,23200,23200,24000],"jsA":[80579537,77679667,92501173,86692857,85109258,96137528,99317699,80176812,100842484,94191870,0,0],"jsT":[108000000,98000000,130000000,130000000,119000000,130000000,130000000,141000000,141000000,141000000,141000000,152000000]},
+    {"kota":"Landak","kode":"E02","nama":"Anugerah Santosa Landak","md":"E","mdName":"HSO Pontianak - Kalimantan Barat","ueA":[1087,1003,1323,759,941,1043,1558,1143,1200,1146,1011,0],"ueT":[1000,840,1260,1050,1150,1050,1090,1200,1150,1260,1360,1410],"prA":[8658.38,9509.14,7381.91,3001.26,15226.92,1698.99,22646.95,9243.8,20417.82,12984.31,8266.8,0],"prT":[9600,8000,12000,10000,11000,10000,10400,11500,11000,12000,13000,13500],"jsA":[37091100,39839551,40015418,32349899,33429922,29249088,49914449,36836593,41108019,41937828,0,0],"jsT":[54000000,44000000,65000000,54000000,65000000,54000000,54000000,65000000,65000000,65000000,76000000,76000000]},
+    {"kota":"Bengkayang","kode":"E03","nama":"Anugerah Sentosa Bengkayang","md":"E","mdName":"HSO Pontianak - Kalimantan Barat","ueA":[638,595,559,593,761,821,842,898,1042,1058,1080,0],"ueT":[590,470,710,590,590,590,710,590,710,590,830,830],"prA":[6292.53,5652.34,7389.55,6041.68,6087.29,6104.46,9077.25,6218.98,8000.51,6531.59,2340.48,0],"prT":[5000,4000,6000,5000,5000,5000,6000,5000,6000,5000,7000,7000],"jsA":[21836584,20436755,18603965,16494071,25826983,25247532,27410990,40691941,34708460,35988660,0,0],"jsT":[44000000,33000000,44000000,44000000,44000000,44000000,44000000,44000000,44000000,44000000,54000000,54000000]},
+    {"kota":"Gorontalo","kode":"F01","nama":"Anugerah Utama Gorontalo","md":"F","mdName":"Daya Adicipta Wisesa - Sulawesi Utara","ueA":[831,735,729,843,800,1134,1097,1114,1144,1162,985,0],"ueT":[740,650,810,740,740,760,780,810,800,810,780,830],"prA":[18170.71,12574.48,20060.15,18421.58,18468.6,21552.69,21861.92,22022.64,22632.56,29453.32,24002.54,0],"prT":[16000,14000,17500,16000,16000,16500,17000,17500,17400,17500,17000,18000],"jsA":[63358145,51196422,54686791,64038683,54969233,76438210,73878098,67674785,70804620,70727200,0,0],"jsT":[76000000,65000000,76000000,76000000,76000000,76000000,76000000,76000000,76000000,76000000,76000000,87000000]},
+    {"kota":"Tomohon","kode":"F02","nama":"Anugerah Mulia Tomohon","md":"F","mdName":"Daya Adicipta Wisesa - Sulawesi Utara","ueA":[504,496,631,663,701,633,600,637,752,764,660,0],"ueT":[490,490,610,530,570,530,570,570,570,610,650,650],"prA":[7059.87,6016.37,7997.95,7687.03,8481.51,10094.77,10621.18,9349.8,10106.49,11266.31,4797.23,0],"prT":[6000,6000,7500,6500,7000,6500,7000,7000,7000,7500,8000,8000],"jsA":[42279096,43092058,42098334,42432977,41116606,45642957,45618957,42004876,55726420,49667120,0,0],"jsT":[54000000,54000000,65000000,54000000,65000000,54000000,65000000,65000000,65000000,65000000,76000000,76000000]},
+    {"kota":"Padang","kode":"G03","nama":"Pancaran Motor Padang","md":"G","mdName":"CV. Hayati Pratama Mandiri - Sumatera Barat","ueA":[510,559,565,533,552,571,653,696,707,815,845,0],"ueT":[450,350,410,420,430,430,450,450,470,470,500,570],"prA":[2886.17,2058.32,4690.92,2465.0,2710.0,4665.0,4313.0,4472.0,5002.74,6246.0,8673.8,0],"prT":[500,400,600,700,800,900,1000,1100,1200,1300,1400,1500],"jsA":[17921572,17936237,19629287,18556099,18306105,19827606,23511666,23709955,27082146,29391460,0,0],"jsT":[17500000,15750000,17500000,18025000,18550000,19075000,19600000,20125000,20650000,21175000,21700000,22225000]},
+    {"kota":"Palembang","kode":"H01","nama":"Anugerah Kencana Palembang","md":"H","mdName":"HSO Palembang - Sumatera Selatan","ueA":[1163,1104,990,1089,1058,1062,1197,1036,927,1013,993,0],"ueT":[1060,900,1100,1000,1100,1100,1100,1110,1130,1150,1200,1250],"prA":[8740.81,11433.28,12051.49,14063.8,20040.66,16830.19,16682.9,15939.64,14768.96,15266.65,4311.88,0],"prT":[7000,6000,7000,8300,9000,9500,10000,10000,11000,11000,12000,12000],"jsA":[51323149,49280867,53668186,54252747,61432132,60352678,57675106,64978009,67597140,77778440,0,0],"jsT":[40798000,40798000,42837900,44877800,48141640,51405480,54669320,57933160,61197000,61197000,61197000,61197000]},
+    {"kota":"Lubuk Linggau","kode":"H02","nama":"Anugerah Kencana Linggau","md":"H","mdName":"HSO Palembang - Sumatera Selatan","ueA":[834,768,946,885,888,896,965,953,848,738,712,0],"ueT":[850,800,850,900,900,950,960,990,1100,1100,1000,1000],"prA":[8548.22,-3029.89,6741.75,10205.0,8914.0,17755.72,14636.88,17184.19,14021.44,11617.07,11165.39,0],"prT":[10000,9000,10000,11000,12000,12000,12000,12000,12000,13000,14000,14000],"jsA":[41138049,33390930,41868788,38534010,33299075,37570838,35981470,42121849,46733050,44568887,0,0],"jsT":[37500000,37500000,41250000,42500000,43750000,45000000,46250000,47500000,48750000,50000000,51250000,52500000]},
+    {"kota":"Muara Enim","kode":"H03","nama":"Anugerah Kencana Muara Enim","md":"H","mdName":"HSO Palembang - Sumatera Selatan","ueA":[704,734,733,765,718,817,816,769,805,757,814,0],"ueT":[590,520,590,600,650,610,650,660,700,730,750,750],"prA":[3447.01,8462.2,9135.76,8104.0,6737.97,12380.24,11481.11,7958.67,6823.52,3502.88,2183.97,0],"prT":[2000,1000,2500,2750,3000,3250,3500,3750,4000,4250,4600,5000],"jsA":[20858970,25593052,20395411,23439267,25335921,29266970,28709636,25273544,25692987,25620458,0,0],"jsT":[16070640,16070640,16624800,17178960,17733120,18287280,18841440,19395600,19949760,20503920,21058080,21612240]},
+    {"kota":"Musi Banyuasin","kode":"H04","nama":"Anugerah Kencana Musi Banyuasin","md":"H","mdName":"HSO Palembang - Sumatera Selatan","ueA":[543,543,558,571,498,515,573,555,523,518,480,0],"ueT":[400,380,400,420,430,450,470,530,530,570,570,550],"prA":[9818.77,10135.91,11424.24,13557.0,17020.09,12049.09,14946.83,13354.65,14912.11,14842.36,11081.87,0],"prT":[7000,6100,7000,7500,8000,8500,9000,9500,10000,10000,10000,10000],"jsA":[27865171,27297621,28849393,34093928,32218903,25639825,29083687,28076625,33864904,33407103,0,0],"jsT":[22500000,22500000,23750000,25000000,26250000,27500000,30000000,30000000,32500000,32500000,32500000,32500000]},
+    {"kota":"Bengkulu","kode":"I01","nama":"Anugerah Kirana Bengkulu","md":"I","mdName":"HSO Bengkulu - Bengkulu","ueA":[635,550,567,601,423,551,581,544,387,438,363,0],"ueT":[600,600,600,620,650,670,680,690,700,730,750,750],"prA":[3066.27,-3583.27,-3924.55,1814.75,-7076.7,-1664.95,442.69,205.6,2632.78,-1363.68,-3145.49,0],"prT":[500,400,600,700,800,900,1000,1100,1200,1300,1400,1500],"jsA":[30993488,21593237,21362592,22170721,14807292,17696972,20087234,16852427,14340300,14884560,0,0],"jsT":[29400000,28420000,29400000,29890000,30380000,30870000,31360000,31360000,31850000,31850000,32340000,32340000]},
+    {"kota":"Luwuk","kode":"J01","nama":"Cendana Megah Santosa Luwuk","md":"J","mdName":"CV. Anugerah Perdana - Sulawesi Tengah","ueA":[813,709,791,707,778,760,714,774,723,798,899,0],"ueT":[660,550,770,540,550,660,700,660,710,770,770,820],"prA":[8016.04,6333.13,8131.53,6151.71,6252.02,7408.27,8195.27,7138.77,8043.0,8427.16,8100.42,0],"prT":[7000,5000,7000,4900,5000,6000,6500,6000,6500,7000,8000,7500],"jsA":[23325254,29532137,17418360,21162255,21003854,23555999,24158912,23690624,24617098,29194901,0,0],"jsT":[44000000,33000000,44000000,33000000,33000000,44000000,44000000,44000000,44000000,44000000,54000000,44000000]},
+    {"kota":"Morowali","kode":"J02","nama":"Anugerah Perdana Morowali","md":"J","mdName":"CV. Anugerah Perdana - Sulawesi Tengah","ueA":[1129,921,915,1212,1166,1227,1134,1074,1205,1147,1382,0],"ueT":[1000,850,1200,900,900,850,900,1000,1200,1250,1250,1300],"prA":[20178.92,18816.56,27651.68,15027.35,18486.23,16567.07,16691.1,14261.4,16108.08,17067.56,-10994.61,0],"prT":[10000,8000,12400,8000,9000,9000,9000,10000,11000,12000,12000,13000],"jsA":[78773620,66801956,75836887,72453350,73147326,78322618,71089536,70593984,79952820,89568320,0,0],"jsT":[108000000,87000000,130000000,87000000,98000000,98000000,98000000,108000000,119000000,130000000,130000000,130000000]},
+    {"kota":"Ampana","kode":"J03","nama":"Cendana Megah Santosa Ampana","md":"J","mdName":"CV. Anugerah Perdana - Sulawesi Tengah","ueA":[233,209,140,232,191,166,198,124,228,242,102,0],"ueT":[400,350,500,380,480,500,480,480,500,500,530,600],"prA":[-5361.33,-4926.77,-5471.5,-4168.31,-5277.34,-2685.58,-3574.7,-5626.89,-8334.64,-7199.49,-7345.57,0],"prT":[0,0,-500,-500,-500,1000,1300,2500,2500,3000,2000,3000],"jsA":[3462576,3307946,2943548,3651167,3539777,2918863,4653308,2397110,4929780,4663520,0,0],"jsT":[22000000,11000000,22000000,11000000,22000000,22000000,22000000,22000000,22000000,22000000,22000000,22000000]},
+    {"kota":"Poso","kode":"J04","nama":"Cendana Megah Santosa Poso","md":"J","mdName":"CV. Anugerah Perdana - Sulawesi Tengah","ueA":[302,216,233,226,233,252,273,232,241,294,218,0],"ueT":[400,350,500,380,480,500,480,480,500,500,530,600],"prA":[-4140.18,-3969.23,3081.43,-7725.62,-3019.25,-3902.77,133.36,-7399.55,-4588.45,-4323.74,-6580.44,0],"prT":[0,0,0,0,500,1000,1000,1500,2000,2000,2800,3000],"jsA":[0,0,0,0,0,0,0,0,9446840,9203760,0,0],"jsT":[33000000,22000000,33000000,22000000,33000000,33000000,33000000,33000000,33000000,33000000,33000000,44000000]},
+    {"kota":"Morowali Utara","kode":"J05","nama":"Anugerah Perdana Morowali Utara","md":"J","mdName":"CV. Anugerah Perdana - Sulawesi Tengah","ueA":[0,0,0,0,0,0,0,0,48,166,179,0],"ueT":[0,0,0,0,0,0,0,0,400,450,450,500],"prA":[0,0,0,0,0,0,0,0,-8524.94,-8250.0,-6431.92,0],"prT":[0,0,0,0,0,0,0,0,750,900,800,1000],"jsA":[0,0,0,0,0,0,0,0,2483640,6092580,0,0],"jsT":[0,0,0,0,0,10000000,11000000,12000000,13000000,14000000,15000000,16000000]},
+    {"kota":"Bintaro","kode":"K01","nama":"Jaya Utama Motor Bintaro","md":"K","mdName":"Wahana Artha - Jakarta","ueA":[0,0,0,0,0,0,0,0,278,272,285,0],"ueT":[0,0,0,0,0,0,0,0,600,650,675,700],"prA":[0,0,0,0,0,0,0,0,-3297.79,4361.0,2465.88,0],"prT":[0,0,0,0,0,0,0,0,500,1000,1500,2000],"jsA":[0,0,0,0,0,0,0,0,35536380,42228600,0,0],"jsT":[0,0,0,0,0,0,0,0,32000000,33000000,34000000,36000000]}
+  ],
+  "am": [
+    {"name":"Lukman Hakim","ueA":[18027,17277,19185,19179,17376,18202,18480,17875,17242,17431,16308,0],"ueT":[19120,17480,19490,19940,20230,20650,21080,20830,21410,21630,21620,22130],"prA":[294597.43,270173.24,410200.7,376712.6,340667.58,395262.03,417027.36,401574.38,363344.61,360459.99,321360.08,0],"prT":[331400,298200,336300,344550,357400,364100,374150,369050,375750,392900,403800,413500],"jsA":[999229566,970290099,1121977363,1071406829,1006131865,1027973420,1083826327,1057629464,1101937916,1088336541,0,0],"jsT":[1083696440,1045863015,1128466700,1170855385,1207718010,1255310175,1300254610,1290804095,1313018580,1339162575,1362959050,1381959265]},
+    {"name":"Pierre Bagas","ueA":[13339,12249,13945,14253,14256,14778,15505,15502,16650,16967,16115,0],"ueT":[13650,12250,16230,14200,14640,14820,15185,16295,18138,18754,19214,20140],"prA":[232585.36,205091.36,310397.6,259632.47,291585.92,285530.01,313658.98,280980.24,260847.97,270911.02,136716.88,0],"prT":[241800,219100,270900,241900,246500,251850,256100,276100,282200,292000,296900,309500],"jsA":[798278481,750771025,795765394,806563030,801524194,848401061,889772430,884238187,1000230418,1025385544,0,0],"jsT":[1160000000,1042000000,1304000000,1150000000,1216000000,1206000000,1218000000,1335200000,1416500000,1443550000,1490350000,1552650000]}
+  ]
+};
+
+// Konversi nilai Profit (dalam ribuan) ke nilai Rupiah penuh (* 1000) agar akurat secara finansial
+function buildFullRupiahDefaultData() {
+  const cloned = JSON.parse(JSON.stringify(RAW_DEFAULT_DATA));
+  cloned.dealers.forEach(d => {
+    d.prA = d.prA.map(v => Math.round(v * 1000));
+    d.prT = d.prT.map(v => Math.round(v * 1000));
+  });
+  cloned.am.forEach(a => {
+    a.prA = a.prA.map(v => Math.round(v * 1000));
+    a.prT = a.prT.map(v => Math.round(v * 1000));
+  });
+  return cloned;
+}
+
+const DEFAULT_DATA = buildFullRupiahDefaultData();
+const STORAGE_KEY_DATA = 'H23_ANUGERAH_2026_DATA_V2';
+const STORAGE_KEY_FILE = 'H23_ANUGERAH_2026_FILE_V2';
+const MONTHS = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+const MONTH_NAMES_ID = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+
+let ACTIVE_DATA = JSON.parse(JSON.stringify(DEFAULT_DATA));
+let ACTIVE_FILENAME = 'Data Bawaan (2026)';
+
+// Muat cache localStorage bila ada
+try {
+  const savedJson = localStorage.getItem(STORAGE_KEY_DATA);
+  const savedName = localStorage.getItem(STORAGE_KEY_FILE);
+  if (savedJson) {
+    const parsed = JSON.parse(savedJson);
+    if (parsed && Array.isArray(parsed.dealers) && parsed.dealers.length > 0) {
+      ACTIVE_DATA = parsed;
+      ACTIVE_FILENAME = savedName || 'File Excel Tersimpan';
+    }
+  }
+} catch (err) {
+  console.warn('Cache localStorage dilewati:', err);
+}
+
+// ============================================================================
+// 2. HELPER FORMATTING & DETEKSI BULAN AKTIF
+// ============================================================================
+const fmtNum = (n) => new Intl.NumberFormat('id-ID', { maximumFractionDigits: 0 }).format(Math.round(n || 0));
+const fmtRp = (n) => {
+  const val = Math.round(n || 0);
+  if (val < 0) return '-Rp ' + fmtNum(Math.abs(val));
+  return 'Rp ' + fmtNum(val);
+};
+const fmtRpCompact = (n) => {
+  const abs = Math.abs(n || 0);
+  const sign = (n || 0) < 0 ? '-' : '';
+  if (abs >= 1e9) return sign + 'Rp ' + (abs / 1e9).toFixed(2).replace('.', ',') + ' M';
+  if (abs >= 1e6) return sign + 'Rp ' + (abs / 1e6).toFixed(1).replace('.', ',') + ' Jt';
+  if (abs >= 1e3) return sign + 'Rp ' + (abs / 1e3).toFixed(0) + ' Rb';
+  return sign + 'Rp ' + fmtNum(abs);
+};
+
+function getLastActiveMonthIndex(metricKey) {
+  for (let m = 11; m >= 0; m--) {
+    const sumAbs = ACTIVE_DATA.dealers.reduce((acc, d) => acc + Math.abs((d[metricKey] && d[metricKey][m]) || 0), 0);
+    if (sumAbs > 0) return m;
+  }
+  return 10; // fallback November
+}
+
+function sumMetric(arr, period, lastMonthIdx) {
+  if (!Array.isArray(arr)) return 0;
+  if (period === 'YTD') {
+    return arr.slice(0, lastMonthIdx + 1).reduce((a, b) => a + (Number(b) || 0), 0);
+  }
+  const idx = parseInt(period, 10);
+  return Number(arr[idx]) || 0;
+}
+
+function getAchBadgeClass(pct) {
+  if (pct >= 100) return 'bg-emerald-50 text-emerald-600 border border-emerald-200';
+  if (pct >= 85) return 'bg-sky-100 text-[#0284C7] border border-sky-200';
+  if (pct >= 70) return 'bg-amber-50 text-amber-600 border border-amber-200';
+  return 'bg-rose-50 text-rose-500 border border-rose-200';
+}
+
+function showMessage(text, type = 'info') {
+  const box = document.getElementById('messageBox');
+  const icon = document.getElementById('messageIcon');
+  const msg = document.getElementById('messageText');
+  box.classList.remove('hidden', 'bg-sky-50', 'border-sky-200', 'text-sky-800', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-800', 'bg-rose-50', 'border-rose-200', 'text-rose-800');
+  if (type === 'success') {
+    box.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-800');
+    icon.textContent = '✅';
+  } else if (type === 'error') {
+    box.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-800');
+    icon.textContent = '⚠️';
+  } else {
+    box.classList.add('bg-sky-50', 'border-sky-200', 'text-sky-800');
+    icon.textContent = 'ℹ️';
+  }
+  msg.textContent = text;
+}
+function hideMessage() {
+  document.getElementById('messageBox').classList.add('hidden');
+}
+
+// ============================================================================
+// 3. NAVIGASI TAB & FILTER GLOBAL
+// ============================================================================
+let currentTab = 'ue';
+const tabButtons = document.querySelectorAll('.tab-btn');
+const tabPanels = document.querySelectorAll('.tab-panel');
+const globalFilterBar = document.getElementById('globalFilterBar');
+
+function switchTab(tabId) {
+  currentTab = tabId;
+  tabButtons.forEach(btn => {
+    const isTarget = btn.getAttribute('data-tab') === tabId;
+    if (isTarget) {
+      btn.classList.add('active');
+      btn.classList.remove('bg-white', 'text-slate-600', 'border', 'border-[#DCEBFA]');
+    } else {
+      btn.classList.remove('active');
+      btn.classList.add('bg-white', 'text-slate-600', 'border', 'border-[#DCEBFA]');
+    }
+  });
+
+  tabPanels.forEach(panel => {
+    panel.classList.toggle('hidden', panel.id !== `tab-${tabId}`);
+  });
+
+  // Sembunyikan filter global saat di tab Update Data Excel
+  globalFilterBar.classList.toggle('hidden', tabId === 'excel');
+
+  // Resize chart agar selalu proporsional saat tab dibuka
+  setTimeout(() => {
+    Object.values(CHARTS).forEach(ch => { if (ch) ch.resize(); });
+  }, 40);
+}
+
+tabButtons.forEach(btn => {
+  btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+});
+
+const mdFilter = document.getElementById('mdFilter');
+const dealerFilter = document.getElementById('dealerFilter');
+const periodFilter = document.getElementById('periodFilter');
+
+function populateFilters() {
+  const prevMd = mdFilter.value;
+  const mdMap = new Map();
+  ACTIVE_DATA.dealers.forEach(d => {
+    if (!mdMap.has(d.md)) mdMap.set(d.md, d.mdName || d.md);
+  });
+
+  const sortedMds = Array.from(mdMap.entries()).sort((a, b) => a[0].localeCompare(b[0]));
+  mdFilter.innerHTML = `<option value="ALL">Semua Main Dealer (${sortedMds.length} Wilayah • ${ACTIVE_DATA.dealers.length} Cabang)</option>`;
+  sortedMds.forEach(([code, name]) => {
+    const opt = document.createElement('option');
+    opt.value = code;
+    opt.textContent = `${code} — ${name}`;
+    mdFilter.appendChild(opt);
+  });
+
+  if (mdMap.has(prevMd)) mdFilter.value = prevMd;
+  populateDealerOptions(mdFilter.value);
+}
+
+function populateDealerOptions(mdCode) {
+  const prevDealer = dealerFilter.value;
+  const list = ACTIVE_DATA.dealers.filter(d => mdCode === 'ALL' || d.md === mdCode);
+  dealerFilter.innerHTML = `<option value="ALL">Semua Cabang (${list.length} Jaringan)</option>`;
+  list.forEach(d => {
+    const opt = document.createElement('option');
+    opt.value = d.kode;
+    opt.textContent = `${d.kode} — ${d.nama}`;
+    dealerFilter.appendChild(opt);
+  });
+  if (list.some(d => d.kode === prevDealer)) {
+    dealerFilter.value = prevDealer;
+  }
+}
+
+mdFilter.addEventListener('change', () => {
+  populateDealerOptions(mdFilter.value);
+  refreshAllViews();
+});
+dealerFilter.addEventListener('change', refreshAllViews);
+periodFilter.addEventListener('change', refreshAllViews);
+document.getElementById('resetFilterBtn').addEventListener('click', () => {
+  mdFilter.value = 'ALL';
+  populateDealerOptions('ALL');
+  dealerFilter.value = 'ALL';
+  periodFilter.value = 'YTD';
+  document.getElementById('ueSearch').value = '';
+  document.getElementById('jsSearch').value = '';
+  document.getElementById('prSearch').value = '';
+  refreshAllViews();
+});
+
+// Pencarian per tabel
+document.getElementById('ueSearch').addEventListener('input', refreshAllViews);
+document.getElementById('jsSearch').addEventListener('input', refreshAllViews);
+document.getElementById('prSearch').addEventListener('input', refreshAllViews);
+
+// ============================================================================
+// 4. INISIALISASI CHART.JS (PALET SOFT PUTIH & BIRU MUDA)
+// ============================================================================
+const CHARTS = {};
+
+function initAllCharts() {
+  Chart.defaults.font.family = "'Inter', sans-serif";
+  Chart.defaults.color = '#475569';
+
+  const gridConfig = {
+    color: '#E2E8F0',
+    drawBorder: false,
+  };
+
+  // --- CHART MENU 1: UNIT ENTRY ---
+  CHARTS.ueTrend = new Chart(document.getElementById('ueTrendChart'), {
+    type: 'bar',
+    data: { labels: MONTHS, datasets: [] },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 8 } },
+        tooltip: {
+          callbacks: {
+            label: (ctx) => `${ctx.dataset.label}: ${fmtNum(ctx.parsed.y)} UE`
+          }
+        }
+      },
+      scales: {
+        x: { grid: { display: false } },
+        y: { grid: gridConfig, ticks: { callback: (v) => fmtNum(v) } }
+      }
+    }
+  });
+
+  CHARTS.ueTop = new Chart(document.getElementById('ueTopChart'), {
+    type: 'bar',
+    data: { labels: [], datasets: [] },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: { label: (ctx) => `Actual: ${fmtNum(ctx.parsed.x)} UE` }
+        }
+      },
+      scales: {
+        x: { grid: gridConfig, ticks: { callback: (v) => fmtNum(v) } },
+        y: { grid: { display: false }, ticks: { font: { size: 11 } } }
+      }
+    }
+  });
+
+  CHARTS.ueMd = new Chart(document.getElementById('ueMdChart'), {
+    type: 'bar',
+    data: { labels: [], datasets: [] },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 8 } },
+        tooltip: {
+          callbacks: { label: (ctx) => `${ctx.dataset.label}: ${fmtNum(ctx.parsed.y)} UE` }
+        }
+      },
+      scales: {
+        x: { grid: { display: false } },
+        y: { grid: gridConfig, ticks: { callback: (v) => fmtNum(v) } }
+      }
+    }
+  });
+
+  // --- CHART MENU 2: JASA ---
+  CHARTS.jsTrend = new Chart(document.getElementById('jsTrendChart'), {
+    type: 'bar',
+    data: { labels: MONTHS, datasets: [] },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 8 } },
+        tooltip: {
+          callbacks: { label: (ctx) => `${ctx.dataset.label}: ${fmtRp(ctx.parsed.y)}` }
+        }
+      },
+      scales: {
+        x: { grid: { display: false } },
+        y: { grid: gridConfig, ticks: { callback: (v) => fmtRpCompact(v) } }
+      }
+    }
+  });
+
+  CHARTS.jsTop = new Chart(document.getElementById('jsTopChart'), {
+    type: 'bar',
+    data: { labels: [], datasets: [] },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: { label: (ctx) => `Actual: ${fmtRp(ctx.parsed.x)}` }
+        }
+      },
+      scales: {
+        x: { grid: gridConfig, ticks: { callback: (v) => fmtRpCompact(v) } },
+        y: { grid: { display: false }, ticks: { font: { size: 11 } } }
+      }
+    }
+  });
+
+  CHARTS.jsMd = new Chart(document.getElementById('jsMdChart'), {
+    type: 'bar',
+    data: { labels: [], datasets: [] },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 8 } },
+        tooltip: {
+          callbacks: { label: (ctx) => `${ctx.dataset.label}: ${fmtRp(ctx.parsed.y)}` }
+        }
+      },
+      scales: {
+        x: { grid: { display: false } },
+        y: { grid: gridConfig, ticks: { callback: (v) => fmtRpCompact(v) } }
+      }
+    }
+  });
+
+  // --- CHART MENU 3: PROFIT ---
+  CHARTS.prTrend = new Chart(document.getElementById('prTrendChart'), {
+    type: 'line',
+    data: { labels: MONTHS, datasets: [] },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 8 } },
+        tooltip: {
+          callbacks: { label: (ctx) => `${ctx.dataset.label}: ${fmtRp(ctx.parsed.y)}` }
+        }
+      },
+      scales: {
+        x: { grid: { display: false } },
+        y: { grid: gridConfig, ticks: { callback: (v) => fmtRpCompact(v) } }
+      }
+    }
+  });
+
+  CHARTS.prTop = new Chart(document.getElementById('prTopChart'), {
+    type: 'bar',
+    data: { labels: [], datasets: [] },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: { label: (ctx) => `Actual: ${fmtRp(ctx.parsed.x)}` }
+        }
+      },
+      scales: {
+        x: { grid: gridConfig, ticks: { callback: (v) => fmtRpCompact(v) } },
+        y: { grid: { display: false }, ticks: { font: { size: 11 } } }
+      }
+    }
+  });
+
+  CHARTS.prMd = new Chart(document.getElementById('prMdChart'), {
+    type: 'bar',
+    data: { labels: [], datasets: [] },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 8 } },
+        tooltip: {
+          callbacks: { label: (ctx) => `${ctx.dataset.label}: ${fmtRp(ctx.parsed.y)}` }
+        }
+      },
+      scales: {
+        x: { grid: { display: false } },
+        y: { grid: gridConfig, ticks: { callback: (v) => fmtRpCompact(v) } }
+      }
+    }
+  });
+}
+
+// ============================================================================
+// 5. RENDER & UPDATE SEMUA VIEW (UE, JASA, PROFIT, STATUS EXCEL)
+// ============================================================================
+function renderAmSplitHTML(amList, metricKey, period, lastIdx, isRupiah) {
+  if (!Array.isArray(amList) || amList.length === 0) {
+    return '<div class="text-xs text-slate-400">Data Area Manager tidak tersedia</div>';
+  }
+  const totals = amList.map(a => sumMetric(a[metricKey], period, lastIdx));
+  const grand = totals.reduce((acc, v) => acc + Math.max(0, v), 0);
+
+  return amList.map((a, idx) => {
+    const val = totals[idx];
+    const share = grand > 0 ? Math.max(0, (val / grand) * 100) : 0;
+    const formattedVal = isRupiah ? fmtRpCompact(val) : `${fmtNum(val)} UE`;
+    return `
+      <div>
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-medium text-slate-600">${a.name}</span>
+          <span class="font-bold text-[#0F2942]">${formattedVal} <span class="text-[11px] font-normal text-slate-400">(${share.toFixed(0)}%)</span></span>
+        </div>
+        <div class="w-full h-1.5 bg-[#F3F8FE] rounded-full overflow-hidden mt-1">
+          <div class="h-full rounded-full ${idx === 0 ? 'bg-[#0284C7]' : 'bg-[#38BDF8]'}" style="width:${Math.min(100, share)}%"></div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function aggregateByMainDealer(dealers, actKey, tgtKey, period, lastIdx) {
+  const map = new Map();
+  dealers.forEach(d => {
+    if (!map.has(d.md)) {
+      map.set(d.md, { code: d.md, name: d.mdName || d.md, act: 0, tgt: 0 });
+    }
+    const item = map.get(d.md);
+    item.act += sumMetric(d[actKey], period, lastIdx);
+    item.tgt += sumMetric(d[tgtKey], period, lastIdx);
+  });
+  return Array.from(map.values()).sort((a, b) => a.code.localeCompare(b.code));
+}
+
+function refreshAllViews() {
+  const selMd = mdFilter.value;
+  const selDealer = dealerFilter.value;
+  const selPeriod = periodFilter.value;
+
+  const lastUeIdx = getLastActiveMonthIndex('ueA');
+  const lastJsIdx = getLastActiveMonthIndex('jsA');
+  const lastPrIdx = getLastActiveMonthIndex('prA');
+
+  // Update Header & Status Bar Excel
+  const mdUniqueCount = new Set(ACTIVE_DATA.dealers.map(d => d.md)).size;
+  document.getElementById('headerSubtitle').textContent =
+    `Monitoring Unit Entry, Revenue Jasa & Profit H23 • ${ACTIVE_DATA.dealers.length} Jaringan AHASS`;
+  document.getElementById('activeDataSource').textContent = ACTIVE_FILENAME;
+  document.getElementById('statusFileName').textContent = ACTIVE_FILENAME;
+  document.getElementById('statusDealerCount').textContent = `${ACTIVE_DATA.dealers.length} Cabang`;
+  document.getElementById('statusMdCount').textContent = `${mdUniqueCount} Wilayah (A–K)`;
+  document.getElementById('statusAmCount').textContent = `${(ACTIVE_DATA.am || []).length} Area Manager`;
+  document.getElementById('statusLastUe').textContent = `${MONTHS[lastUeIdx]} 2026`;
+  document.getElementById('statusLastJs').textContent = `${MONTHS[lastJsIdx]} 2026`;
+  document.getElementById('statusLastPr').textContent = `${MONTHS[lastPrIdx]} 2026`;
+
+  // Pill Periode Global
+  const periodPill = document.getElementById('periodInfoPill');
+  if (selPeriod === 'YTD') {
+    periodPill.textContent = `YTD: UE/Profit s.d. ${MONTHS[lastUeIdx]} • Jasa s.d. ${MONTHS[lastJsIdx]}`;
+  } else {
+    periodPill.textContent = `Periode: ${MONTH_NAMES_ID[parseInt(selPeriod, 10)]} 2026`;
+  }
+
+  // Filter cabang aktif sesuai dropdown
+  const filteredDealers = ACTIVE_DATA.dealers.filter(d => {
+    if (selMd !== 'ALL' && d.md !== selMd) return false;
+    if (selDealer !== 'ALL' && d.kode !== selDealer) return false;
+    return true;
+  });
+
+  // ==========================================================================
+  // A. UPDATE MENU 1: UNIT ENTRY
+  // ==========================================================================
+  let totUeA = 0, totUeT = 0;
+  const mUeA = Array(12).fill(0), mUeT = Array(12).fill(0);
+  let topUeDealer = { nama: '-', val: -Infinity, pct: 0 };
+
+  filteredDealers.forEach(d => {
+    const uA = sumMetric(d.ueA, selPeriod, lastUeIdx);
+    const uT = sumMetric(d.ueT, selPeriod, lastUeIdx);
+    totUeA += uA;
+    totUeT += uT;
+    if (uA > topUeDealer.val) {
+      topUeDealer = { nama: d.nama, val: uA, pct: uT > 0 ? (uA / uT * 100) : 0 };
+    }
+    for (let i = 0; i < 12; i++) {
+      mUeA[i] += Number(d.ueA[i]) || 0;
+      mUeT[i] += Number(d.ueT[i]) || 0;
+    }
+  });
+
+  const uePct = totUeT > 0 ? (totUeA / totUeT) * 100 : 0;
+  const ueGap = totUeA - totUeT;
+  document.getElementById('ueKpi1Title').textContent = selPeriod === 'YTD' ? `Total Unit Entry (Jan–${MONTHS[lastUeIdx]})` : `Unit Entry (${MONTHS[selPeriod]})`;
+  document.getElementById('ueKpi1Val').textContent = `${fmtNum(totUeA)} UE`;
+  document.getElementById('ueKpi1Target').textContent = `${fmtNum(totUeT)} UE`;
+  const ueGapEl = document.getElementById('ueKpi1Gap');
+  ueGapEl.textContent = `Gap: ${ueGap >= 0 ? '+' : ''}${fmtNum(ueGap)}`;
+  ueGapEl.className = `font-semibold ${ueGap >= 0 ? 'text-emerald-600' : 'text-rose-500'}`;
+  const ueBadge = document.getElementById('ueKpi1Badge');
+  ueBadge.textContent = `${uePct.toFixed(1)}%`;
+  ueBadge.className = `px-2.5 py-0.5 rounded-full text-xs font-bold ${getAchBadgeClass(uePct)}`;
+
+  const dealerCount = filteredDealers.length || 1;
+  document.getElementById('ueKpi2Val').textContent = `${fmtNum(totUeA / dealerCount)} UE`;
+  document.getElementById('ueKpi2SubLeft').textContent = `Dari ${filteredDealers.length} Cabang Terpilih`;
+  document.getElementById('ueKpi2SubRight').textContent = `Target Avg: ${fmtNum(totUeT / dealerCount)}`;
+
+  document.getElementById('ueKpi3Val').textContent = filteredDealers.length ? `${fmtNum(topUeDealer.val)} UE` : '0 UE';
+  document.getElementById('ueKpi3Name').textContent = filteredDealers.length ? topUeDealer.nama : '-';
+  document.getElementById('ueKpi3Pct').textContent = `Ach: ${topUeDealer.pct.toFixed(1)}%`;
+
+  document.getElementById('ueKpi4Content').innerHTML = renderAmSplitHTML(ACTIVE_DATA.am, 'ueA', selPeriod, lastUeIdx, false);
+
+  // Charts UE
+  CHARTS.ueTrend.data.datasets = [
+    {
+      label: 'Actual UE',
+      data: mUeA,
+      backgroundColor: '#38BDF8',
+      hoverBackgroundColor: '#0284C7',
+      borderRadius: 6,
+      order: 2
+    },
+    {
+      label: 'Target UE',
+      data: mUeT,
+      type: 'line',
+      borderColor: '#64748B',
+      backgroundColor: '#64748B',
+      borderWidth: 2,
+      borderDash: [5, 5],
+      pointRadius: 3,
+      tension: 0.3,
+      order: 1
+    }
+  ];
+  CHARTS.ueTrend.update();
+
+  const top10Ue = [...filteredDealers]
+    .map(d => ({ label: `${d.kode} ${d.kota}`, val: sumMetric(d.ueA, selPeriod, lastUeIdx) }))
+    .sort((a, b) => b.val - a.val)
+    .slice(0, 10);
+  CHARTS.ueTop.data.labels = top10Ue.map(x => x.label);
+  CHARTS.ueTop.data.datasets = [{
+    label: 'Unit Entry',
+    data: top10Ue.map(x => x.val),
+    backgroundColor: '#0EA5E9',
+    borderRadius: 6
+  }];
+  CHARTS.ueTop.update();
+
+  const mdUeList = aggregateByMainDealer(filteredDealers, 'ueA', 'ueT', selPeriod, lastUeIdx);
+  CHARTS.ueMd.data.labels = mdUeList.map(m => `${m.code} (${m.name.split('-')[0].trim()})`);
+  CHARTS.ueMd.data.datasets = [
+    { label: 'Actual UE', data: mdUeList.map(m => m.act), backgroundColor: '#38BDF8', borderRadius: 6 },
+    { label: 'Target UE', data: mdUeList.map(m => m.tgt), backgroundColor: '#CBD5E1', borderRadius: 6 }
+  ];
+  CHARTS.ueMd.update();
+
+  // Tabel UE
+  const ueKey = document.getElementById('ueSearch').value.toLowerCase().trim();
+  const activeMonthsUe = selPeriod === 'YTD' ? (lastUeIdx + 1) : 1;
+  const ueTbody = document.getElementById('ueTableBody');
+  ueTbody.innerHTML = '';
+  filteredDealers
+    .filter(d => !ueKey || d.kode.toLowerCase().includes(ueKey) || d.nama.toLowerCase().includes(ueKey) || d.kota.toLowerCase().includes(ueKey))
+    .forEach(d => {
+      const uA = sumMetric(d.ueA, selPeriod, lastUeIdx);
+      const uT = sumMetric(d.ueT, selPeriod, lastUeIdx);
+      const gap = uA - uT;
+      const pct = uT > 0 ? (uA / uT * 100) : 0;
+      const avgMonth = uA / activeMonthsUe;
+      const tr = document.createElement('tr');
+      tr.className = 'hover:bg-[#F3F8FE]/80 transition';
+      tr.innerHTML = `
+        <td class="py-3 px-3.5 font-bold text-[#0284C7]">${d.kode}</td>
+        <td class="py-3 px-3.5 font-semibold text-[#0F2942]">${d.nama}</td>
+        <td class="py-3 px-3.5 text-slate-600">${d.kota}</td>
+        <td class="py-3 px-3.5 text-slate-500 text-xs">${d.mdName}</td>
+        <td class="py-3 px-3.5 text-right font-bold text-[#0F2942]">${fmtNum(uA)}</td>
+        <td class="py-3 px-3.5 text-right text-slate-600">${fmtNum(uT)}</td>
+        <td class="py-3 px-3.5 text-right font-semibold ${gap >= 0 ? 'text-emerald-600' : 'text-rose-500'}">${gap >= 0 ? '+' : ''}${fmtNum(gap)}</td>
+        <td class="py-3 px-3.5">
+          <div class="flex items-center gap-2">
+            <div class="w-20 h-2 bg-[#E0F2FE] rounded-full overflow-hidden shrink-0">
+              <div class="h-full rounded-full ${pct >= 100 ? 'bg-emerald-400' : 'bg-[#38BDF8]'}" style="width:${Math.min(100, Math.max(0, pct))}%"></div>
+            </div>
+            <span class="text-xs font-bold ${pct >= 100 ? 'text-emerald-600' : 'text-[#0284C7]'}">${pct.toFixed(1)}%</span>
+          </div>
+        </td>
+        <td class="py-3 px-3.5 text-right font-medium text-slate-700">${fmtNum(avgMonth)}</td>
+      `;
+      ueTbody.appendChild(tr);
+    });
+
+  // ==========================================================================
+  // B. UPDATE MENU 2: JASA
+  // ==========================================================================
+  let totJsA = 0, totJsT = 0;
+  let totUeForJsA = 0, totUeForJsT = 0;
+  const mJsA = Array(12).fill(0), mJsT = Array(12).fill(0);
+  let topJsDealer = { nama: '-', val: -Infinity, pct: 0 };
+
+  filteredDealers.forEach(d => {
+    const jA = sumMetric(d.jsA, selPeriod, lastJsIdx);
+    const jT = sumMetric(d.jsT, selPeriod, lastJsIdx);
+    const uForJA = sumMetric(d.ueA, selPeriod, lastJsIdx);
+    const uForJT = sumMetric(d.ueT, selPeriod, lastJsIdx);
+    totJsA += jA;
+    totJsT += jT;
+    totUeForJsA += uForJA;
+    totUeForJsT += uForJT;
+    if (jA > topJsDealer.val) {
+      topJsDealer = { nama: d.nama, val: jA, pct: jT > 0 ? (jA / jT * 100) : 0 };
+    }
+    for (let i = 0; i < 12; i++) {
+      mJsA[i] += Number(d.jsA[i]) || 0;
+      mJsT[i] += Number(d.jsT[i]) || 0;
+    }
+  });
+
+  const jsPct = totJsT > 0 ? (totJsA / totJsT) * 100 : 0;
+  const jsGap = totJsA - totJsT;
+  document.getElementById('jsKpi1Title').textContent = selPeriod === 'YTD' ? `Total Revenue Jasa (Jan–${MONTHS[lastJsIdx]})` : `Revenue Jasa (${MONTHS[selPeriod]})`;
+  document.getElementById('jsKpi1Val').textContent = fmtRp(totJsA);
+  document.getElementById('jsKpi1Target').textContent = fmtRp(totJsT);
+  const jsGapEl = document.getElementById('jsKpi1Gap');
+  jsGapEl.textContent = `Gap: ${jsGap >= 0 ? '+' : ''}${fmtRp(jsGap)}`;
+  jsGapEl.className = `font-semibold ${jsGap >= 0 ? 'text-emerald-600' : 'text-rose-500'}`;
+  const jsBadge = document.getElementById('jsKpi1Badge');
+  jsBadge.textContent = `${jsPct.toFixed(1)}%`;
+  jsBadge.className = `px-2.5 py-0.5 rounded-full text-xs font-bold ${getAchBadgeClass(jsPct)}`;
+
+  const avgJsPerUeA = totUeForJsA > 0 ? (totJsA / totUeForJsA) : 0;
+  const avgJsPerUeT = totUeForJsT > 0 ? (totJsT / totUeForJsT) : 0;
+  document.getElementById('jsKpi2Val').textContent = fmtRp(avgJsPerUeA);
+  document.getElementById('jsKpi2SubRight').textContent = `Target: ${fmtRp(avgJsPerUeT)}/UE`;
+
+  document.getElementById('jsKpi3Val').textContent = filteredDealers.length ? fmtRp(topJsDealer.val) : 'Rp 0';
+  document.getElementById('jsKpi3Name').textContent = filteredDealers.length ? topJsDealer.nama : '-';
+  document.getElementById('jsKpi3Pct').textContent = `Ach: ${topJsDealer.pct.toFixed(1)}%`;
+
+  document.getElementById('jsKpi4Content').innerHTML = renderAmSplitHTML(ACTIVE_DATA.am, 'jsA', selPeriod, lastJsIdx, true);
+
+  // Charts Jasa
+  CHARTS.jsTrend.data.datasets = [
+    {
+      label: 'Actual Jasa',
+      data: mJsA,
+      backgroundColor: '#0EA5E9',
+      hoverBackgroundColor: '#0284C7',
+      borderRadius: 6,
+      order: 2
+    },
+    {
+      label: 'Target Jasa',
+      data: mJsT,
+      type: 'line',
+      borderColor: '#64748B',
+      backgroundColor: '#64748B',
+      borderWidth: 2,
+      borderDash: [5, 5],
+      pointRadius: 3,
+      tension: 0.3,
+      order: 1
+    }
+  ];
+  CHARTS.jsTrend.update();
+
+  const top10Js = [...filteredDealers]
+    .map(d => ({ label: `${d.kode} ${d.kota}`, val: sumMetric(d.jsA, selPeriod, lastJsIdx) }))
+    .sort((a, b) => b.val - a.val)
+    .slice(0, 10);
+  CHARTS.jsTop.data.labels = top10Js.map(x => x.label);
+  CHARTS.jsTop.data.datasets = [{
+    label: 'Revenue Jasa',
+    data: top10Js.map(x => x.val),
+    backgroundColor: '#38BDF8',
+    borderRadius: 6
+  }];
+  CHARTS.jsTop.update();
+
+  const mdJsList = aggregateByMainDealer(filteredDealers, 'jsA', 'jsT', selPeriod, lastJsIdx);
+  CHARTS.jsMd.data.labels = mdJsList.map(m => `${m.code} (${m.name.split('-')[0].trim()})`);
+  CHARTS.jsMd.data.datasets = [
+    { label: 'Actual Jasa', data: mdJsList.map(m => m.act), backgroundColor: '#0EA5E9', borderRadius: 6 },
+    { label: 'Target Jasa', data: mdJsList.map(m => m.tgt), backgroundColor: '#CBD5E1', borderRadius: 6 }
+  ];
+  CHARTS.jsMd.update();
+
+  // Tabel Jasa
+  const jsKey = document.getElementById('jsSearch').value.toLowerCase().trim();
+  const jsTbody = document.getElementById('jsTableBody');
+  jsTbody.innerHTML = '';
+  filteredDealers
+    .filter(d => !jsKey || d.kode.toLowerCase().includes(jsKey) || d.nama.toLowerCase().includes(jsKey) || d.kota.toLowerCase().includes(jsKey))
+    .forEach(d => {
+      const jA = sumMetric(d.jsA, selPeriod, lastJsIdx);
+      const jT = sumMetric(d.jsT, selPeriod, lastJsIdx);
+      const uA = sumMetric(d.ueA, selPeriod, lastJsIdx);
+      const gap = jA - jT;
+      const pct = jT > 0 ? (jA / jT * 100) : 0;
+      const jasaPerUe = uA > 0 ? (jA / uA) : 0;
+      const tr = document.createElement('tr');
+      tr.className = 'hover:bg-[#F3F8FE]/80 transition';
+      tr.innerHTML = `
+        <td class="py-3 px-3.5 font-bold text-[#0284C7]">${d.kode}</td>
+        <td class="py-3 px-3.5 font-semibold text-[#0F2942]">${d.nama}</td>
+        <td class="py-3 px-3.5 text-slate-600">${d.kota}</td>
+        <td class="py-3 px-3.5 text-slate-500 text-xs">${d.mdName}</td>
+        <td class="py-3 px-3.5 text-right font-bold text-[#0F2942]">${fmtRp(jA)}</td>
+        <td class="py-3 px-3.5 text-right text-slate-600">${fmtRp(jT)}</td>
+        <td class="py-3 px-3.5 text-right font-semibold ${gap >= 0 ? 'text-emerald-600' : 'text-rose-500'}">${gap >= 0 ? '+' : ''}${fmtRp(gap)}</td>
+        <td class="py-3 px-3.5">
+          <div class="flex items-center gap-2">
+            <div class="w-20 h-2 bg-[#E0F2FE] rounded-full overflow-hidden shrink-0">
+              <div class="h-full rounded-full ${pct >= 100 ? 'bg-emerald-400' : 'bg-[#0EA5E9]'}" style="width:${Math.min(100, Math.max(0, pct))}%"></div>
+            </div>
+            <span class="text-xs font-bold ${pct >= 100 ? 'text-emerald-600' : 'text-[#0284C7]'}">${pct.toFixed(1)}%</span>
+          </div>
+        </td>
+        <td class="py-3 px-3.5 text-right font-medium text-slate-700">${fmtRp(jasaPerUe)}</td>
+      `;
+      jsTbody.appendChild(tr);
+    });
+
+  // ==========================================================================
+  // C. UPDATE MENU 3: PROFIT
+  // ==========================================================================
+  let totPrA = 0, totPrT = 0;
+  let posCount = 0, negCount = 0;
+  const mPrA = Array(12).fill(0), mPrT = Array(12).fill(0);
+  let topPrDealer = { nama: '-', val: -Infinity, pct: 0 };
+
+  filteredDealers.forEach(d => {
+    const pA = sumMetric(d.prA, selPeriod, lastPrIdx);
+    const pT = sumMetric(d.prT, selPeriod, lastPrIdx);
+    totPrA += pA;
+    totPrT += pT;
+    if (pA >= 0) posCount++; else negCount++;
+    if (pA > topPrDealer.val) {
+      topPrDealer = { nama: d.nama, val: pA, pct: pT > 0 ? (pA / pT * 100) : 0 };
+    }
+    for (let i = 0; i < 12; i++) {
+      mPrA[i] += Number(d.prA[i]) || 0;
+      mPrT[i] += Number(d.prT[i]) || 0;
+    }
+  });
+
+  const prPct = totPrT > 0 ? (totPrA / totPrT) * 100 : 0;
+  const prGap = totPrA - totPrT;
+  document.getElementById('prKpi1Title').textContent = selPeriod === 'YTD' ? `Total Profit H23 (Jan–${MONTHS[lastPrIdx]})` : `Profit H23 (${MONTHS[selPeriod]})`;
+  const prValEl = document.getElementById('prKpi1Val');
+  prValEl.textContent = fmtRp(totPrA);
+  prValEl.className = `text-xl sm:text-2xl font-extrabold mt-2 ${totPrA < 0 ? 'text-rose-500' : 'text-[#0F2942]'}`;
+  document.getElementById('prKpi1Target').textContent = fmtRp(totPrT);
+  const prGapEl = document.getElementById('prKpi1Gap');
+  prGapEl.textContent = `Gap: ${prGap >= 0 ? '+' : ''}${fmtRp(prGap)}`;
+  prGapEl.className = `font-semibold ${prGap >= 0 ? 'text-emerald-600' : 'text-rose-500'}`;
+  const prBadge = document.getElementById('prKpi1Badge');
+  prBadge.textContent = `${prPct.toFixed(1)}%`;
+  prBadge.className = `px-2.5 py-0.5 rounded-full text-xs font-bold ${getAchBadgeClass(prPct)}`;
+
+  document.getElementById('prKpi2Val').textContent = `${posCount} Profit / ${negCount} Rugi`;
+  document.getElementById('prKpi2SubLeft').textContent = `Profit Positif: ${posCount} Cabang`;
+  document.getElementById('prKpi2SubRight').textContent = `Minus/Rugi: ${negCount} Cabang`;
+
+  document.getElementById('prKpi3Val').textContent = filteredDealers.length ? fmtRp(topPrDealer.val) : 'Rp 0';
+  document.getElementById('prKpi3Name').textContent = filteredDealers.length ? topPrDealer.nama : '-';
+  document.getElementById('prKpi3Pct').textContent = `Ach: ${topPrDealer.pct.toFixed(1)}%`;
+
+  document.getElementById('prKpi4Content').innerHTML = renderAmSplitHTML(ACTIVE_DATA.am, 'prA', selPeriod, lastPrIdx, true);
+
+  // Charts Profit
+  CHARTS.prTrend.data.datasets = [
+    {
+      label: 'Actual Profit',
+      data: mPrA,
+      borderColor: '#0284C7',
+      backgroundColor: 'rgba(56, 189, 248, 0.18)',
+      pointBackgroundColor: mPrA.map(v => v < 0 ? '#F43F5E' : '#0284C7'),
+      pointBorderColor: mPrA.map(v => v < 0 ? '#F43F5E' : '#0284C7'),
+      pointRadius: 4,
+      borderWidth: 2.5,
+      fill: true,
+      tension: 0.32
+    },
+    {
+      label: 'Target Profit',
+      data: mPrT,
+      borderColor: '#64748B',
+      backgroundColor: '#64748B',
+      borderWidth: 2,
+      borderDash: [5, 5],
+      pointRadius: 3,
+      fill: false,
+      tension: 0.32
+    }
+  ];
+  CHARTS.prTrend.update();
+
+  const top10Pr = [...filteredDealers]
+    .map(d => ({ label: `${d.kode} ${d.kota}`, val: sumMetric(d.prA, selPeriod, lastPrIdx) }))
+    .sort((a, b) => b.val - a.val)
+    .slice(0, 10);
+  CHARTS.prTop.data.labels = top10Pr.map(x => x.label);
+  CHARTS.prTop.data.datasets = [{
+    label: 'Profit H23',
+    data: top10Pr.map(x => x.val),
+    backgroundColor: top10Pr.map(x => x.val < 0 ? '#F43F5E' : '#60A5FA'),
+    borderRadius: 6
+  }];
+  CHARTS.prTop.update();
+
+  const mdPrList = aggregateByMainDealer(filteredDealers, 'prA', 'prT', selPeriod, lastPrIdx);
+  CHARTS.prMd.data.labels = mdPrList.map(m => `${m.code} (${m.name.split('-')[0].trim()})`);
+  CHARTS.prMd.data.datasets = [
+    {
+      label: 'Actual Profit',
+      data: mdPrList.map(m => m.act),
+      backgroundColor: mdPrList.map(m => m.act < 0 ? '#F43F5E' : '#38BDF8'),
+      borderRadius: 6
+    },
+    {
+      label: 'Target Profit',
+      data: mdPrList.map(m => m.tgt),
+      backgroundColor: '#CBD5E1',
+      borderRadius: 6
+    }
+  ];
+  CHARTS.prMd.update();
+
+  // Tabel Profit
+  const prKey = document.getElementById('prSearch').value.toLowerCase().trim();
+  const prTbody = document.getElementById('prTableBody');
+  prTbody.innerHTML = '';
+  filteredDealers
+    .filter(d => !prKey || d.kode.toLowerCase().includes(prKey) || d.nama.toLowerCase().includes(prKey) || d.kota.toLowerCase().includes(prKey))
+    .forEach(d => {
+      const pA = sumMetric(d.prA, selPeriod, lastPrIdx);
+      const pT = sumMetric(d.prT, selPeriod, lastPrIdx);
+      const gap = pA - pT;
+      const pct = pT !== 0 ? (pA / Math.abs(pT) * 100) : 0;
+      const isProfit = pA >= 0;
+      const tr = document.createElement('tr');
+      tr.className = 'hover:bg-[#F3F8FE]/80 transition';
+      tr.innerHTML = `
+        <td class="py-3 px-3.5 font-bold text-[#0284C7]">${d.kode}</td>
+        <td class="py-3 px-3.5 font-semibold text-[#0F2942]">${d.nama}</td>
+        <td class="py-3 px-3.5 text-slate-600">${d.kota}</td>
+        <td class="py-3 px-3.5 text-slate-500 text-xs">${d.mdName}</td>
+        <td class="py-3 px-3.5 text-right font-bold ${isProfit ? 'text-[#0F2942]' : 'text-rose-500'}">${fmtRp(pA)}</td>
+        <td class="py-3 px-3.5 text-right text-slate-600">${fmtRp(pT)}</td>
+        <td class="py-3 px-3.5 text-right font-semibold ${gap >= 0 ? 'text-emerald-600' : 'text-rose-500'}">${gap >= 0 ? '+' : ''}${fmtRp(gap)}</td>
+        <td class="py-3 px-3.5 text-right font-bold ${pct >= 100 ? 'text-emerald-600' : (pct < 0 ? 'text-rose-500' : 'text-[#0284C7]')}">${pct.toFixed(1)}%</td>
+        <td class="py-3 px-3.5 text-center">
+          ${isProfit
+            ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-600 border border-emerald-200">PROFIT</span>'
+            : '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-500 border border-rose-200">RUGI / MINUS</span>'
+          }
+        </td>
+      `;
+      prTbody.appendChild(tr);
+    });
+}
+
+// ============================================================================
+// 6. PARSER EXCEL (.xlsx), DRAG & DROP, DOWNLOAD TEMPLATE, & RESET
+// ============================================================================
+function parseExcelFile(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(evt) {
+    try {
+      const workbook = XLSX.read(evt.target.result, { type: 'array' });
+      const sheetConfigs = [
+        { key: 'ue', name: 'KPI (UE)', multiplier: 1 },
+        { key: 'pr', name: 'KPI (PROFIT)', multiplier: 1000 }, // Dalam ribuan di Excel -> Rp penuh
+        { key: 'js', name: 'KPI (JASA)', multiplier: 1 }
+      ];
+
+      const missingSheets = sheetConfigs.filter(c => !workbook.Sheets[c.name]).map(c => c.name);
+      if (missingSheets.length === 3) {
+        showMessage('Format Excel tidak dikenali. Pastikan file memiliki sheet "KPI (UE)", "KPI (PROFIT)", dan "KPI (JASA)".', 'error');
+        return;
+      }
+
+      const dealersMap = {};
+      const mdMap = {};
+      const amMap = {};
+
+      sheetConfigs.forEach(cfg => {
+        const ws = workbook.Sheets[cfg.name];
+        if (!ws) return;
+        const rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: null });
+
+        // 1. Scan Main Dealer (Kolom B = angka, Kolom C = 1 huruf kapital A-Z, Kolom D = Nama MD)
+        for (let r = 0; r < rows.length; r++) {
+          const row = rows[r] || [];
+          const noVal = row[1];
+          const codeVal = row[2] != null ? String(row[2]).trim() : '';
+          const nameVal = row[3] != null ? String(row[3]).trim() : '';
+          if (typeof noVal === 'number' && /^[A-Z]$/.test(codeVal) && nameVal) {
+            mdMap[codeVal] = nameVal;
+          }
+        }
+
+        // 2. Scan Dealer (Kolom A = Kota, Kolom B = No, Kolom C = Kode A01..K01, Kolom D = Nama Dealer)
+        for (let r = 0; r < rows.length; r++) {
+          const row = rows[r] || [];
+          const noVal = row[1];
+          const kode = row[2] != null ? String(row[2]).trim() : '';
+          const nama = row[3] != null ? String(row[3]).trim() : '';
+          const kota = row[0] != null ? String(row[0]).trim() : '-';
+
+          if (typeof noVal === 'number' && /^[A-Z]\d{2}$/.test(kode) && nama) {
+            const mdCode = kode[0];
+            if (!dealersMap[kode]) {
+              dealersMap[kode] = {
+                kota,
+                kode,
+                nama,
+                md: mdCode,
+                mdName: mdMap[mdCode] || `Main Dealer ${mdCode}`,
+                ueA: Array(12).fill(0), ueT: Array(12).fill(0),
+                prA: Array(12).fill(0), prT: Array(12).fill(0),
+                jsA: Array(12).fill(0), jsT: Array(12).fill(0)
+              };
+            }
+            // Pastikan nama MD ter-update bila tabel MD berada di bawah tabel dealer
+            if (mdMap[mdCode]) dealersMap[kode].mdName = mdMap[mdCode];
+
+            const actArr = [];
+            const tgtArr = [];
+            for (let m = 0; m < 12; m++) {
+              const rawA = Number(row[4 + m]) || 0;   // Kolom E (index 4) s/d P (index 15)
+              const rawT = Number(row[22 + m]) || 0;  // Kolom W (index 22) s/d AH (index 33)
+              actArr.push(Math.round(rawA * cfg.multiplier));
+              tgtArr.push(Math.round(rawT * cfg.multiplier));
+            }
+            dealersMap[kode][cfg.key + 'A'] = actArr;
+            dealersMap[kode][cfg.key + 'T'] = tgtArr;
+          }
+        }
+
+        // 3. Scan Area Manager (setelah baris "AREA MANAGER" pada kolom C)
+        let inAmBlock = false;
+        for (let r = 0; r < rows.length; r++) {
+          const row = rows[r] || [];
+          const colC = row[2] != null ? String(row[2]).trim().toUpperCase() : '';
+          if (colC === 'AREA MANAGER') {
+            inAmBlock = true;
+            continue;
+          }
+          if (inAmBlock) {
+            if (typeof row[1] === 'number' && row[2]) {
+              const amName = String(row[2]).trim();
+              if (!amMap[amName]) {
+                amMap[amName] = {
+                  name: amName,
+                  ueA: Array(12).fill(0), ueT: Array(12).fill(0),
+                  prA: Array(12).fill(0), prT: Array(12).fill(0),
+                  jsA: Array(12).fill(0), jsT: Array(12).fill(0)
+                };
+              }
+              const actArr = [];
+              const tgtArr = [];
+              for (let m = 0; m < 12; m++) {
+                const rawA = Number(row[4 + m]) || 0;
+                const rawT = Number(row[22 + m]) || 0;
+                actArr.push(Math.round(rawA * cfg.multiplier));
+                tgtArr.push(Math.round(rawT * cfg.multiplier));
+              }
+              amMap[amName][cfg.key + 'A'] = actArr;
+              amMap[amName][cfg.key + 'T'] = tgtArr;
+            } else if (row[1] == null && !row[2]) {
+              inAmBlock = false;
+            }
+          }
+        }
+      });
+
+      const parsedDealers = Object.values(dealersMap).sort((a, b) => a.kode.localeCompare(b.kode));
+      if (parsedDealers.length === 0) {
+        showMessage('Tidak ada baris data dealer (kode A01–K01) yang berhasil dibaca dari file Excel.', 'error');
+        return;
+      }
+
+      // Sinkronkan ulang mdName seluruh dealer setelah mdMap lengkap
+      parsedDealers.forEach(d => {
+        if (mdMap[d.md]) d.mdName = mdMap[d.md];
+      });
+
+      ACTIVE_DATA = {
+        dealers: parsedDealers,
+        am: Object.values(amMap).length > 0 ? Object.values(amMap) : DEFAULT_DATA.am
+      };
+      ACTIVE_FILENAME = file.name;
+
+      // Kirim file ke server backend agar tersimpan rapi per user di folder /uploads
+      const uploaderInput = document.getElementById('uploaderNameInput');
+      const username = uploaderInput ? uploaderInput.value.trim() || 'Admin_Pusat' : 'Admin_Pusat';
+      const formData = new FormData();
+      formData.append('excelFile', file);
+      formData.append('username', username);
+
+      fetch('/api/upload', {
+        method: 'POST',
+        body: formData
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) {
+          console.log('[SERVER UPLOAD OK]', data.message);
+        } else {
+          console.warn('[SERVER UPLOAD WARN]', data.message);
+        }
+      })
+      .catch(err => {
+        console.warn('[SERVER UPLOAD ERROR] Gagal mengirim ke server backend (berjalan offline/client-side):', err);
+      });
+
+
+      try {
+        localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(ACTIVE_DATA));
+        localStorage.setItem(STORAGE_KEY_FILE, ACTIVE_FILENAME);
+      } catch (storageErr) {
+        console.warn('Penyimpanan localStorage penuh:', storageErr);
+      }
+
+      populateFilters();
+      refreshAllViews();
+      showMessage(`Berhasil memperbarui data dari "${file.name}" (${parsedDealers.length} cabang dimuat).`, 'success');
+    } catch (err) {
+      showMessage('Terjadi kesalahan saat membaca file Excel: ' + err.message, 'error');
+    }
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+// Event Listener Input File & Drag-Drop
+const excelInput = document.getElementById('excelFileInput');
+const dropzone = document.getElementById('excelDropzone');
+
+excelInput.addEventListener('change', (e) => {
+  if (e.target.files && e.target.files[0]) {
+    parseExcelFile(e.target.files[0]);
+    e.target.value = '';
+  }
+});
+
+['dragenter', 'dragover'].forEach(evName => {
+  dropzone.addEventListener(evName, (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    dropzone.classList.add('dropzone-active');
+  });
+});
+['dragleave', 'drop'].forEach(evName => {
+  dropzone.addEventListener(evName, (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    dropzone.classList.remove('dropzone-active');
+  });
+});
+dropzone.addEventListener('drop', (e) => {
+  const files = e.dataTransfer && e.dataTransfer.files;
+  if (files && files[0]) parseExcelFile(files[0]);
+});
+
+// Download Template Excel (.xlsx) 3 Sheet sesuai struktur asli
+document.getElementById('downloadTemplateBtn').addEventListener('click', () => {
+  try {
+    const wb = XLSX.utils.book_new();
+    const sheetSpecs = [
+      { name: 'KPI (UE)', actKey: 'ueA', tgtKey: 'ueT', divider: 1, title: 'KPI UNIT ENTRY H23 - ANUGERAH GROUP (2026)' },
+      { name: 'KPI (PROFIT)', actKey: 'prA', tgtKey: 'prT', divider: 1000, title: 'KPI PROFIT H23 (DALAM RIBUAN) - ANUGERAH GROUP (2026)' },
+      { name: 'KPI (JASA)', actKey: 'jsA', tgtKey: 'jsT', divider: 1, title: 'KPI REVENUE JASA H23 - ANUGERAH GROUP (2026)' }
+    ];
+
+    sheetSpecs.forEach(spec => {
+      const aoa = [];
+      aoa.push([spec.title]);
+      aoa.push([]);
+      // Header Baris ke-4 (index 3)
+      const headerRow = new Array(34).fill('');
+      headerRow[0] = 'KOTA';
+      headerRow[1] = 'NO';
+      headerRow[2] = 'KODE';
+      headerRow[3] = 'NAMA DEALER';
+      MONTHS.forEach((m, idx) => {
+        headerRow[4 + idx] = m;        // E..P Actual
+        headerRow[22 + idx] = m;       // W..AH Target
+      });
+      headerRow[16] = 'TOTAL ACTUAL';
+      headerRow[34] = 'TOTAL TARGET';
+      aoa.push([]);
+      aoa.push(headerRow);
+
+      // Baris Dealer
+      ACTIVE_DATA.dealers.forEach((d, idx) => {
+        const row = new Array(35).fill(null);
+        row[0] = d.kota;
+        row[1] = idx + 1;
+        row[2] = d.kode;
+        row[3] = d.nama;
+        let sumA = 0, sumT = 0;
+        for (let m = 0; m < 12; m++) {
+          const valA = Number((d[spec.actKey][m] || 0) / spec.divider);
+          const valT = Number((d[spec.tgtKey][m] || 0) / spec.divider);
+          row[4 + m] = valA;
+          row[22 + m] = valT;
+          sumA += valA;
+          sumT += valT;
+        }
+        row[16] = sumA;
+        row[34] = sumT;
+        aoa.push(row);
+      });
+
+      aoa.push([]);
+      // Baris Main Dealer
+      const mdHeader = new Array(35).fill('');
+      mdHeader[1] = 'NO';
+      mdHeader[2] = 'KODE MD';
+      mdHeader[3] = 'MAIN DEALER';
+      aoa.push(mdHeader);
+
+      const mdAgg = aggregateByMainDealer(ACTIVE_DATA.dealers, spec.actKey, spec.tgtKey, 'YTD', 11);
+      mdAgg.forEach((mdItem, idx) => {
+        const row = new Array(35).fill(null);
+        row[1] = idx + 1;
+        row[2] = mdItem.code;
+        row[3] = mdItem.name;
+        for (let m = 0; m < 12; m++) {
+          const mA = ACTIVE_DATA.dealers.filter(d => d.md === mdItem.code).reduce((s, d) => s + (d[spec.actKey][m] || 0), 0) / spec.divider;
+          const mT = ACTIVE_DATA.dealers.filter(d => d.md === mdItem.code).reduce((s, d) => s + (d[spec.tgtKey][m] || 0), 0) / spec.divider;
+          row[4 + m] = mA;
+          row[22 + m] = mT;
+        }
+        aoa.push(row);
+      });
+
+      aoa.push([]);
+      // Baris Area Manager
+      const amTitleRow = new Array(35).fill('');
+      amTitleRow[1] = 'NO';
+      amTitleRow[2] = 'AREA MANAGER';
+      aoa.push(amTitleRow);
+
+      (ACTIVE_DATA.am || []).forEach((amObj, idx) => {
+        const row = new Array(35).fill(null);
+        row[1] = idx + 1;
+        row[2] = amObj.name;
+        for (let m = 0; m < 12; m++) {
+          row[4 + m] = (amObj[spec.actKey][m] || 0) / spec.divider;
+          row[22 + m] = (amObj[spec.tgtKey][m] || 0) / spec.divider;
+        }
+        aoa.push(row);
+      });
+
+      const ws = XLSX.utils.aoa_to_sheet(aoa);
+      XLSX.utils.book_append_sheet(wb, ws, spec.name);
+    });
+
+    XLSX.writeFile(wb, 'Template_Data_Performance_H23_2026.xlsx');
+    showMessage('Template Excel berhasil diunduh (Template_Data_Performance_H23_2026.xlsx).', 'success');
+  } catch (err) {
+    showMessage('Gagal mengekspor template Excel: ' + err.message, 'error');
+  }
+});
+
+// Reset ke Data Bawaan
+document.getElementById('resetDefaultDataBtn').addEventListener('click', () => {
+  localStorage.removeItem(STORAGE_KEY_DATA);
+  localStorage.removeItem(STORAGE_KEY_FILE);
+  ACTIVE_DATA = JSON.parse(JSON.stringify(DEFAULT_DATA));
+  ACTIVE_FILENAME = 'Data Bawaan (2026)';
+  populateFilters();
+  refreshAllViews();
+  showMessage('Data dashboard telah dikembalikan ke data bawaan (38 Cabang Anugerah Group 2026).', 'info');
+});
+
+// ============================================================================
+// 7. BOOTSTRAP APLIKASI
+// ============================================================================
+window.addEventListener('DOMContentLoaded', () => {
+  populateFilters();
+  initAllCharts();
+  refreshAllViews();
+});
+</script>
+</body>
+</html>
